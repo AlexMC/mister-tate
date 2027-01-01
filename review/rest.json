@@ -1,0 +1,2375 @@
+[
+[
+"skysoldr",
+"alpha68k",
+"vertical (cw)",
+"./Sky Soldiers (US).mra",
+1
+],
+[
+"arabian",
+"Arabian",
+"vertical (ccw)",
+"./Arabian.mra",
+1
+],
+[
+"arkanoid",
+"arkanoid",
+"vertical (cw)",
+"./Arkanoid (US).mra",
+1
+],
+[
+"arkanoid",
+"arkanoid",
+"vertical (cw)",
+"./Arkanoid (Unl. Lives, slower) [hb].mra",
+1
+],
+[
+"arkanoid",
+"arkanoid",
+"vertical (cw)",
+"./Arkanoid (Unl. lives) [hb].mra",
+1
+],
+[
+"arkanoid",
+"arkanoid",
+"vertical (cw)",
+"./Arkanoid (W).mra",
+1
+],
+[
+"gorf",
+"astrocade",
+"vertical (ccw)",
+"./Gorf.mra",
+1
+],
+[
+"apb",
+"atarisys2",
+"vertical (ccw)",
+"./APB - All Points Bulletin (rev 7).mra",
+1
+],
+[
+"atetrisc",
+"ataritetris",
+"vertical (ccw)",
+"./Tetris (Cocktail, Set 1).mra",
+1
+],
+[
+"bagman",
+"bagman",
+"vertical (cw)",
+"./Bagman.mra",
+1
+],
+[
+"botanic",
+"bagman",
+"vertical (cw)",
+"./Botanic (English, Spanish, Set 1).mra",
+1
+],
+[
+"pickin",
+"bagman",
+"vertical (cw)",
+"./Pickin'.mra",
+1
+],
+[
+"sbagman",
+"bagman",
+"vertical (cw)",
+"./Super Bagman.mra",
+1
+],
+[
+"combh",
+"bankpanic",
+"vertical (ccw)",
+"./Combat Hawk.mra",
+1
+],
+[
+"blueprnt",
+"BluePrint",
+"vertical (ccw)",
+"./Blue Print (Midway).mra",
+1
+],
+[
+"grasspin",
+"BluePrint",
+"vertical (ccw)",
+"./Grasspin (Jaleco).mra",
+1
+],
+[
+"saturnzi",
+"BluePrint",
+"vertical (ccw)",
+"./Saturn (Zilec).mra",
+1
+],
+[
+"bombjack",
+"bombjack",
+"vertical (cw)",
+"./Bomb Jack.mra",
+1
+],
+[
+"breakout",
+"breakout",
+"vertical (cw)",
+"./Breakout (TTL).mra",
+1
+],
+[
+"twinbeeb",
+"BubSys",
+"vertical",
+"./TwinBee (Bubble System).mra",
+1
+],
+[
+"twinbee",
+"BubSysROM",
+"vertical",
+"./TwinBee.mra",
+1
+],
+[
+"btime",
+"burgertime",
+"vertical (cw)",
+"./Burger Time (Set 1).mra",
+1
+],
+[
+"brubber",
+"burningrubber",
+"vertical (cw)",
+"./Burnin' Rubber.mra",
+1
+],
+[
+"agallet",
+"CaveBanpresto",
+"vertical (ccw)",
+"./Air Gallet (Europe).mra",
+1
+],
+[
+"hotdogst",
+"CaveBanpresto",
+"vertical (cw)",
+"./Hotdog Storm (Korea).mra",
+1
+],
+[
+"mazinger",
+"CaveBanpresto",
+"vertical (cw)",
+"./Mazinger Z (World).mra",
+1
+],
+[
+"centiped3",
+"centipede",
+"vertical (ccw)",
+"./Centipede (Rev 3).mra",
+1
+],
+[
+"exctscc2",
+"ChampionBaseball",
+"vertical (ccw)",
+"./Exciting Soccer II.mra",
+1
+],
+[
+"exctsccr",
+"ChampionBaseball",
+"vertical (ccw)",
+"./Exciting Soccer.mra",
+1
+],
+[
+"talbot",
+"ChampionBaseball",
+"vertical (ccw)",
+"./Talbot.mra",
+1
+],
+[
+"congo",
+"CongoBongo",
+"vertical (cw)",
+"./Congo Bongo.mra",
+1
+],
+[
+"tiptop",
+"CongoBongo",
+"vertical (cw)",
+"./Tip Top (3 board stack).mra",
+1
+],
+[
+"cosmica",
+"cosmic",
+"vertical (ccw)",
+"./Cosmic Alien.mra",
+1
+],
+[
+"devzone",
+"cosmic",
+"vertical (ccw)",
+"./Devil Zone.mra",
+1
+],
+[
+"magspot",
+"cosmic",
+"vertical (ccw)",
+"./Magical Spot.mra",
+1
+],
+[
+"nomnlnd",
+"cosmic",
+"vertical (ccw)",
+"./No Mans Land.mra",
+1
+],
+[
+"panic",
+"cosmic",
+"vertical (ccw)",
+"./Space Panic.mra",
+1
+],
+[
+"cosmicg",
+"CosmicGuerilla",
+"vertical (ccw)",
+"./Cosmic Guerilla.mra",
+1
+],
+[
+"crbaloon",
+"crazyballoon",
+"vertical (ccw)",
+"./Crazy Balloon.mra",
+1
+],
+[
+"bigkong",
+"crazykong",
+"vertical (cw)",
+"./Big Kong.mra",
+1
+],
+[
+"ckong",
+"crazykong",
+"vertical (cw)",
+"./Crazy Kong (Kyoei).mra",
+1
+],
+[
+"ckongpt2",
+"crazykong",
+"vertical (cw)",
+"./Crazy Kong Part II (Set 1).mra",
+1
+],
+[
+"ckongpt2b",
+"crazykong",
+"vertical (cw)",
+"./Crazy Kong Part II (alternative levels).mra",
+1
+],
+[
+"dblewingb",
+"dblewing",
+"Vertical (CW)",
+"./Double Wings (Asia).mra",
+1
+],
+[
+"cadanglr",
+"DECOCassette",
+"vertical (ccw)",
+"./Angler Dangler (DECO).mra",
+1
+],
+[
+"castfant",
+"DECOCassette",
+"vertical (ccw)",
+"./Astro Fantasia (DECO).mra",
+1
+],
+[
+"cbdash",
+"DECOCassette",
+"vertical (ccw)",
+"./Boulder Dash (DECO).mra",
+1
+],
+[
+"cbtime",
+"DECOCassette",
+"vertical (ccw)",
+"./Burger Time (DECO).mra",
+1
+],
+[
+"cburnrub",
+"DECOCassette",
+"vertical (ccw)",
+"./Burnin Rubber (DECO).mra",
+1
+],
+[
+"cgraplop",
+"DECOCassette",
+"vertical (ccw)",
+"./Cluster Buster (DECO).mra",
+1
+],
+[
+"decodark",
+"DECOCassette",
+"vertical (ccw)",
+"./DECO Darksoft Multigame (DECO).mra",
+1
+],
+[
+"ctsttape",
+"DECOCassette",
+"vertical (ccw)",
+"./DECO Test Tape (DECO).mra",
+1
+],
+[
+"decomult",
+"DECOCassette",
+"vertical (ccw)",
+"./DECO Widel Multigame (DECO).mra",
+1
+],
+[
+"cdsteljn",
+"DECOCassette",
+"vertical (ccw)",
+"./DS Telejan (DECO).mra",
+1
+],
+[
+"cexplore",
+"DECOCassette",
+"vertical (ccw)",
+"./Explorer (DECO).mra",
+1
+],
+[
+"cfghtice",
+"DECOCassette",
+"vertical (ccw)",
+"./Fighting Ice Hockey (DECO).mra",
+1
+],
+[
+"cfboy0a1",
+"DECOCassette",
+"vertical (ccw)",
+"./Flash Boy (DECO).mra",
+1
+],
+[
+"cflyball",
+"DECOCassette",
+"vertical (ccw)",
+"./Flying Ball (DECO).mra",
+1
+],
+[
+"chwy",
+"DECOCassette",
+"vertical (ccw)",
+"./Highway Chase (DECO).mra",
+1
+],
+[
+"clocknch",
+"DECOCassette",
+"vertical (ccw)",
+"./Lock'n'Chase (DECO).mra",
+1
+],
+[
+"cluckypo",
+"DECOCassette",
+"vertical (ccw)",
+"./Lucky Poker (DECO).mra",
+1
+],
+[
+"cmanhat",
+"DECOCassette",
+"vertical (ccw)",
+"./Manhattan (Japan) (DECO).mra",
+1
+],
+[
+"cmissnx",
+"DECOCassette",
+"vertical (ccw)",
+"./Mission-X (DECO).mra",
+1
+],
+[
+"cnebula",
+"DECOCassette",
+"vertical (ccw)",
+"./Nebula (DECO).mra",
+1
+],
+[
+"cnightst",
+"DECOCassette",
+"vertical (ccw)",
+"./Night Star (DECO).mra",
+1
+],
+[
+"cocean6b",
+"DECOCassette",
+"vertical (ccw)",
+"./Ocean To Ocean (DECO).mra",
+1
+],
+[
+"coozumou",
+"DECOCassette",
+"vertical (ccw)",
+"./Oozumou - Grand Sumo (DECO).mra",
+1
+],
+[
+"cppicf",
+"DECOCassette",
+"vertical (ccw)",
+"./Peter Pepper's Ice Cream Factory (DECO).mra",
+1
+],
+[
+"cprobowl",
+"DECOCassette",
+"vertical (ccw)",
+"./Pro Bowling (DECO).mra",
+1
+],
+[
+"cpsoccer",
+"DECOCassette",
+"vertical (ccw)",
+"./Pro Soccer (DECO).mra",
+1
+],
+[
+"cptennis",
+"DECOCassette",
+"vertical (ccw)",
+"./Pro Tennis (DECO).mra",
+1
+],
+[
+"clapapa2",
+"DECOCassette",
+"vertical (ccw)",
+"./Rootin' Tootin' (DECO).mra",
+1
+],
+[
+"cscrtry",
+"DECOCassette",
+"vertical (ccw)",
+"./Scrum Try (DECO).mra",
+1
+],
+[
+"cskater",
+"DECOCassette",
+"vertical (ccw)",
+"./Skater (DECO).mra",
+1
+],
+[
+"csuperas",
+"DECOCassette",
+"vertical (ccw)",
+"./Super Astro Fighter (DECO).mra",
+1
+],
+[
+"csdtenis",
+"DECOCassette",
+"vertical (ccw)",
+"./Super Doubles Tennis (DECO).mra",
+1
+],
+[
+"csweetht",
+"DECOCassette",
+"vertical (ccw)",
+"./Sweet Heart (DECO).mra",
+1
+],
+[
+"cterrani",
+"DECOCassette",
+"vertical (ccw)",
+"./Terranean (DECO).mra",
+1
+],
+[
+"ctower",
+"DECOCassette",
+"vertical (ccw)",
+"./The Tower (DECO).mra",
+1
+],
+[
+"ctornado",
+"DECOCassette",
+"vertical (ccw)",
+"./Tornado (DECO).mra",
+1
+],
+[
+"cprogolf",
+"DECOCassette",
+"vertical (ccw)",
+"./Tournament Pro Golf (DECO).mra",
+1
+],
+[
+"ctisland",
+"DECOCassette",
+"vertical (ccw)",
+"./Treasure Island (DECO).mra",
+1
+],
+[
+"czeroize",
+"DECOCassette",
+"vertical (ccw)",
+"./Zeroize (DECO).mra",
+1
+],
+[
+"colony7",
+"defender",
+"vertical (ccw)",
+"./Colony 7 (Set 1).mra",
+1
+],
+[
+"digdug",
+"digdug",
+"vertical (cw)",
+"./Dig Dug (Rev 2).mra",
+1
+],
+[
+"radarscp",
+"donkeykong",
+"vertical (cw)",
+"./Radar Scope (rev. D).mra",
+1
+],
+[
+"dkong3",
+"donkeykong3",
+"vertical (cw)",
+"./Donkey Kong 3 (US).mra",
+1
+],
+[
+"dkongjr",
+"donkeykongjunior",
+"vertical (cw)",
+"./Donkey Kong Junior (US, Set F-2).mra",
+1
+],
+[
+"digdug2",
+"druaga",
+"vertical (cw)",
+"./Dig Dug II (New Ver).mra",
+1
+],
+[
+"grobda",
+"druaga",
+"vertical (cw)",
+"./Grobda (W, New Ver.).mra",
+1
+],
+[
+"mappy",
+"druaga",
+"vertical (cw)",
+"./Mappy (US).mra",
+1
+],
+[
+"motos",
+"druaga",
+"vertical (cw)",
+"./Motos.mra",
+1
+],
+[
+"pacnpal",
+"druaga",
+"vertical (cw)",
+"./Pac & Pal.mra",
+1
+],
+[
+"pacnchmp",
+"druaga",
+"vertical (cw)",
+"./Pac-Man & Chomp Chomp.mra",
+1
+],
+[
+"todruaga",
+"druaga",
+"vertical (cw)",
+"./The Tower of Druaga.mra",
+1
+],
+[
+"exeriont",
+"exerion",
+"vertical (cw)",
+"./Exerion (Taito).mra",
+1
+],
+[
+"finalizr",
+"Finalizer",
+"vertical (cw)",
+"./Finalizer - Super Transformation (Set 1).mra",
+1
+],
+[
+"finalizrb",
+"Finalizer",
+"vertical (cw)",
+"./Finalizer - Super Transformation (Set 2) [bl].mra",
+1
+],
+[
+"finalizra",
+"Finalizer",
+"vertical (cw)",
+"./Finalizer - Super Transformation (Set 2).mra",
+1
+],
+[
+"freeze",
+"freeze",
+"vertical(cw)",
+"./Freeze.mra",
+1
+],
+[
+"jack",
+"freeze",
+"vertical(cw)",
+"./Jack the Giantkiller (set 1).mra",
+1
+],
+[
+"sucasino",
+"freeze",
+"vertical(cw)",
+"./Super Casino.mra",
+1
+],
+[
+"tripool",
+"freeze",
+"vertical(cw)",
+"./Tri-Pool (Casino Tech).mra",
+1
+],
+[
+"zzyzzyxx",
+"freeze",
+"vertical(cw)",
+"./Zzyzzyxx (set 1).mra",
+1
+],
+[
+"hishouza",
+"fshark_mister",
+"Vertical (CW)",
+"./Hishou Zame (Japan).mra",
+1
+],
+[
+"azurian",
+"galaxian",
+"vertical (cw)",
+"./Azurian Attack.mra",
+1
+],
+[
+"blkhole",
+"galaxian",
+"vertical (cw)",
+"./Black Hole.mra",
+1
+],
+[
+"catacomb",
+"galaxian",
+"vertical (cw)",
+"./Catacomb.mra",
+1
+],
+[
+"cleansweept",
+"galaxian",
+"vertical (cw)",
+"./Clean Sweep.mra",
+1
+],
+[
+"devilfsg",
+"galaxian",
+"vertical (ccw)",
+"./Devil Fish (Galaxian Hardware).mra",
+1
+],
+[
+"galaxian",
+"galaxian",
+"vertical (cw)",
+"./Galaxian (Namco, Set 1).mra",
+1
+],
+[
+"kingball",
+"galaxian",
+"vertical (cw)",
+"./King and Balloon (US).mra",
+1
+],
+[
+"luctoday",
+"galaxian",
+"vertical (ccw)",
+"./Lucky Today.mra",
+1
+],
+[
+"mooncrgx",
+"galaxian",
+"vertical (ccw)",
+"./Moon Cresta (Galaxian Hardware) [bl].mra",
+1
+],
+[
+"moonqsr",
+"galaxian",
+"vertical (cw)",
+"./Moon Quasar.mra",
+1
+],
+[
+"mrdonight",
+"galaxian",
+"vertical (cw)",
+"./Mr. Do Nightmare.mra",
+1
+],
+[
+"omegab",
+"galaxian",
+"vertical (ccw)",
+"./Omega [bl].mra",
+1
+],
+[
+"orbitron",
+"galaxian",
+"vertical (ccw)",
+"./Orbitron.mra",
+1
+],
+[
+"pisces",
+"galaxian",
+"vertical (cw)",
+"./Pisces.mra",
+1
+],
+[
+"porter",
+"galaxian",
+"vertical (cw)",
+"./Port Man (bootleg on Moon Cresta hardware).mra",
+1
+],
+[
+"uniwars",
+"galaxian",
+"vertical (cw)",
+"./UniWar S.mra",
+1
+],
+[
+"victorycb",
+"galaxian",
+"vertical (ccw)",
+"./Victory.mra",
+1
+],
+[
+"warofbug",
+"galaxian",
+"vertical (cw)",
+"./War of the Bugs.mra",
+1
+],
+[
+"galivan",
+"galivan",
+"vertical (ccw)",
+"./Cosmo Police Galivan (12-26-1985).mra",
+1
+],
+[
+"dangar",
+"galivan",
+"vertical (ccw)",
+"./Ufo Robo Dangar (4-07-1987).mra",
+1
+],
+[
+"gaplus",
+"gaplus",
+"vertical (cw)",
+"./Galaga 3 - Gaplus (GP2 Rev B).mra",
+1
+],
+[
+"gulfwar2",
+"GulfWarII",
+"Vertical (CCW)",
+"./Gulf War II (set 1).mra",
+1
+],
+[
+"ddp2",
+"IGSPGM",
+"vertical (ccw)",
+"./DoDonPachi II - Bee Storm (World, ver. 102).mra",
+1
+],
+[
+"ddp3",
+"IGSPGM",
+"vertical (ccw)",
+"./DoDonPachi III (World, 2002.05.15 Master Ver).mra",
+1
+],
+[
+"espgal",
+"IGSPGM",
+"vertical (ccw)",
+"./Espgaluda (2003.10.15 Master Ver).mra",
+1
+],
+[
+"ket",
+"IGSPGM",
+"vertical (ccw)",
+"./Ketsui - Kizuna Jigoku Tachi (2003.01.01. Master Ver.).mra",
+1
+],
+[
+"victroad",
+"IkariWarriors",
+"vertical (cw)",
+"./Victory Road.mra",
+1
+],
+[
+"airass",
+"IremM107",
+"vertical (ccw)",
+"./Air Assault (World).mra",
+1
+],
+[
+"youjyudn",
+"iremm62",
+"vertical (ccw)",
+"./Youjyuden (JP).mra",
+1
+],
+[
+"imgfight",
+"IremM72",
+"vertical (ccw)",
+"./Image Fight (World).mra",
+1
+],
+[
+"jackalbl",
+"Jackal",
+"vertical (cw)",
+"./Jackal (W) [bl].mra",
+1
+],
+[
+"jackal",
+"Jackal",
+"vertical (cw)",
+"./Jackal (W).mra",
+1
+],
+[
+"jackalr",
+"Jackal",
+"vertical (cw)",
+"./Jackal (W, Rotary).mra",
+1
+],
+[
+"jackalj",
+"Jackal",
+"vertical (cw)",
+"./Tokushu Butai Jackal (JP).mra",
+1
+],
+[
+"topgunbl",
+"Jackal",
+"vertical (cw)",
+"./Top Gunner (US) [bl].mra",
+1
+],
+[
+"topgunr",
+"Jackal",
+"vertical (cw)",
+"./Top Gunner (US).mra",
+1
+],
+[
+"joust2",
+"joust2",
+"vertical (ccw)",
+"./Joust 2 - Survival of the Fittest (revision 2).mra",
+1
+],
+[
+"vulgus",
+"jt1942",
+"vertical (ccw)",
+"./Vulgus (set 1).mra",
+1
+],
+[
+"1943kai",
+"jt1943",
+"vertical (ccw)",
+"./1943 Kai Midway Kaisen (Japan).mra",
+1
+],
+[
+"1943mii",
+"jt1943",
+"vertical (ccw)",
+"./1943 The Battle of Midway Mark II (US).mra",
+1
+],
+[
+"ajax",
+"jtajax",
+"vertical (cw)",
+"./Ajax.mra",
+1
+],
+[
+"tokio",
+"jtbubl",
+"vertical (cw)",
+"./Tokio - Scramble Formation (newer).mra",
+1
+],
+[
+"calibr50",
+"jtcal50",
+"vertical (ccw)",
+"./Caliber 50 (Ver. 1.01).mra",
+1
+],
+[
+"circusc",
+"jtcircus",
+"vertical (cw)",
+"./Circus Charlie (level select, set 1).mra",
+1
+],
+[
+"vaportra",
+"jtcninja",
+"vertical (ccw)",
+"./Vapor Trail - Hyper Offence Formation (World revision 1).mra",
+1
+],
+[
+"commando",
+"jtcommnd",
+"vertical (ccw)",
+"./Commando (World).mra",
+1
+],
+[
+"fastlane",
+"jtflane",
+"vertical (cw)",
+"./Fast Lane.mra",
+1
+],
+[
+"bronx",
+"jtflstory",
+"vertical (cw)",
+"./Bronx (bootleg of Cycle Shooting).mra",
+1
+],
+[
+"rumba",
+"jtflstory",
+"vertical (ccw)",
+"./Rumba Lumber (rev 1).mra",
+1
+],
+[
+"galpanic",
+"jtgals",
+"vertical (cw)",
+"./Gals Panic (unprotected, ver. 2.0).mra",
+1
+],
+[
+"gunsmoke",
+"jtgunsmk",
+"vertical (ccw)",
+"./Gun.Smoke (World, 1985-11-15).mra",
+1
+],
+[
+"kchamp",
+"jtkchamp",
+"vertical (cw)",
+"./Karate Champ (US).mra",
+1
+],
+[
+"kchampvs",
+"jtkchamp",
+"vertical (cw)",
+"./Karate Champ Player Vs Player (US, set 1).mra",
+1
+],
+[
+"kicker",
+"jtkicker",
+"vertical (cw)",
+"./Kicker.mra",
+1
+],
+[
+"arknoid2",
+"jtkiwi",
+"vertical (ccw)",
+"./Arkanoid - Revenge of DOH (World).mra",
+1
+],
+[
+"kageki",
+"jtkiwi",
+"vertical (cw)",
+"./Kageki (World).mra",
+1
+],
+[
+"tricktrp",
+"jtlabrun",
+"vertical (cw)",
+"./Trick Trap (World).mra",
+1
+],
+[
+"mikie",
+"jtmikie",
+"vertical (ccw)",
+"./Mikie.mra",
+1
+],
+[
+"lgtnfght",
+"jtriders",
+"vertical (cw)",
+"./Lightning Fighters (World).mra",
+1
+],
+[
+"roadf",
+"jtroadf",
+"vertical (cw)",
+"./Road Fighter (set 1).mra",
+1
+],
+[
+"rocnrope",
+"jtroc",
+"vertical (cw)",
+"./Roc'n Rope.mra",
+1
+],
+[
+"aceattaca",
+"jts16",
+"vertical (ccw)",
+"./Ace Attacker (Japan, S16A) [FD1094 317-0060].mra",
+1
+],
+[
+"afighter",
+"jts16",
+"vertical (ccw)",
+"./Action Fighter (World, S16A) [FD1089A 317-0018].mra",
+1
+],
+[
+"mjleague",
+"jts16",
+"vertical (ccw)",
+"./Major League (World, S16A) [No Protection].mra",
+1
+],
+[
+"passsht",
+"jts16b",
+"vertical (ccw)",
+"./Passing Shot (World, 2 Players) (FD1094 317-0080).mra",
+1
+],
+[
+"timescan",
+"jts16b",
+"vertical (ccw)",
+"./Time Scanner (set 2, System 16B).mra",
+1
+],
+[
+"wrestwar",
+"jts16b",
+"vertical (ccw)",
+"./Wrestle War (set 3, World) (8751 317-0103).mra",
+1
+],
+[
+"sbasketb",
+"jtsbaskt",
+"vertical (cw)",
+"./Super Basketball (version I, encrypted).mra",
+1
+],
+[
+"blastoff",
+"jtshouse",
+"vertical (cw)",
+"./Blast Off (Japan).mra",
+1
+],
+[
+"quester",
+"jtshouse",
+"vertical (cw)",
+"./Quester (Japan).mra",
+1
+],
+[
+"rompers",
+"jtshouse",
+"vertical (cw)",
+"./Rompers (Japan, new version (Rev B)).mra",
+1
+],
+[
+"volfied",
+"jtvlfied",
+"vertical (ccw)",
+"./Volfied (World, rev 1).mra",
+1
+],
+[
+"junofrst",
+"JunoFirst",
+"vertical (cw)",
+"./Juno First.mra",
+1
+],
+[
+"fnkyfish",
+"Kangaroo",
+"vertical (cw)",
+"./Funky Fish.mra",
+1
+],
+[
+"kangaroo",
+"Kangaroo",
+"vertical (cw)",
+"./Kangaroo.mra",
+1
+],
+[
+"kikikai",
+"kikikai_mister",
+"Vertical (CCW)",
+"./KiKi KaiKai (Japan).mra",
+1
+],
+[
+"shippumd",
+"kingdmgp_mister",
+"Vertical (CCW)",
+"./Shippu Mahou Daisakusen (Japan).mra",
+1
+],
+[
+"gyrodine",
+"Kyugo",
+"vertical (ccw)",
+"./Gyrodine.mra",
+1
+],
+[
+"repulse",
+"Kyugo",
+"vertical (cw)",
+"./Repulse.mra",
+1
+],
+[
+"srdmissn",
+"Kyugo",
+"vertical (cw)",
+"./SRD Mission.mra",
+1
+],
+[
+"dorodon",
+"ladybug",
+"vertical (ccw)",
+"./Dorodon (Set 1).mra",
+1
+],
+[
+"ladybug",
+"ladybug",
+"vertical (ccw)",
+"./Lady Bug.mra",
+1
+],
+[
+"maniach",
+"maniach",
+"Vertical (CCW)",
+"./Mania Challenge (Set 1).mra",
+1
+],
+[
+"matmania",
+"matmania",
+"Vertical (CCW)",
+"./Mat Mania.mra",
+1
+],
+[
+"kick",
+"mcr1",
+"vertical (cw)",
+"./Kick.mra",
+1
+],
+[
+"solarfox",
+"mcr1",
+"vertical (cw)",
+"./Solar Fox.mra",
+1
+],
+[
+"shollow",
+"mcr2",
+"vertical (cw)",
+"./Satan's Hollow (Set 1).mra",
+1
+],
+[
+"tron",
+"mcr2",
+"vertical (cw)",
+"./Tron.mra",
+1
+],
+[
+"spyhunt",
+"mcr3scroll",
+"vertical (cw)",
+"./Spy Hunter.mra",
+1
+],
+[
+"turbotag",
+"mcr3scroll",
+"vertical (cw)",
+"./Turbo Tag (Prototype).mra",
+1
+],
+[
+"mrdo",
+"mrdo",
+"vertical (ccw)",
+"./Mr. Do!.mra",
+1
+],
+[
+"mrjong",
+"mrjong",
+"vertical (ccw)",
+"./Mr. Jong.mra",
+1
+],
+[
+"naughtyb",
+"naughtyboy",
+"vertical (cw)",
+"./Naughty Boy (Jaleco).mra",
+1
+],
+[
+"popflamn",
+"naughtyboy",
+"vertical (cw)",
+"./Pop Flamer (Bootleg conversion).mra",
+1
+],
+[
+"paddlema",
+"nextspace",
+"vertical (cw)",
+"./Paddle Mania.mra",
+1
+],
+[
+"nitrobal",
+"nitrobal_mister",
+"Vertical",
+"./Nitro Ball (World, Set 1).mra",
+1
+],
+[
+"alibaba",
+"pacman",
+"vertical (cw)",
+"./Ali Baba and 40 Thieves.mra",
+1
+],
+[
+"birdiy",
+"pacman",
+"vertical (cw)",
+"./Birdiy.mra",
+1
+],
+[
+"crush2",
+"pacman",
+"vertical (cw)",
+"./Crush Roller (Set 2).mra",
+1
+],
+[
+"dremshpr",
+"pacman",
+"vertical (ccw)",
+"./Dream Shopper.mra",
+1
+],
+[
+"eeekkp",
+"pacman",
+"vertical (cw)",
+"./Eeek! (Pac-Man Conversion).mra",
+1
+],
+[
+"eggor",
+"pacman",
+"vertical (cw)",
+"./Eggor.mra",
+1
+],
+[
+"eyes",
+"pacman",
+"vertical (cw)",
+"./Eyes (US, Set 1).mra",
+1
+],
+[
+"jrpacmanf",
+"pacman",
+"vertical (cw)",
+"./Jr. Pac-Man (Speedup Hack).mra",
+1
+],
+[
+"jrpacman",
+"pacman",
+"vertical (cw)",
+"./Jr. Pac-Man.mra",
+1
+],
+[
+"jumpshot",
+"pacman",
+"vertical (cw)",
+"./Jump Shot.mra",
+1
+],
+[
+"lizwiz",
+"pacman",
+"vertical (cw)",
+"./Lizard Wizard.mra",
+1
+],
+[
+"mrtnt",
+"pacman",
+"vertical (cw)",
+"./Mr. TNT.mra",
+1
+],
+[
+"numcrash",
+"pacman",
+"vertical (cw)",
+"./Number Crash.mra",
+1
+],
+[
+"sprglbpg",
+"pacman",
+"vertical (cw)",
+"./Super Glob (Pac-Man, German) [bl].mra",
+1
+],
+[
+"vanvan",
+"pacman",
+"vertical (ccw)",
+"./Van-Van Car.mra",
+1
+],
+[
+"woodpeck",
+"pacman",
+"vertical (cw)",
+"./Woodpecker (Set 1).mra",
+1
+],
+[
+"pengo",
+"pengo",
+"vertical (cw)",
+"./Pengo (Set 1, Rev C).mra",
+1
+],
+[
+"perfrman",
+"Performan",
+"vertical (cw)",
+"./Performan (Japan).mra",
+1
+],
+[
+"phoenix",
+"phoenix",
+"vertical (cw)",
+"./Phoenix (Amstar, Set 1).mra",
+1
+],
+[
+"pleiads",
+"phoenix",
+"vertical (cw)",
+"./Pleiads (Tehkan).mra",
+1
+],
+[
+"pooyan",
+"pooyan",
+"vertical (cw)",
+"./Pooyan.mra",
+1
+],
+[
+"gunbird",
+"Psikyo",
+"vertical (ccw)",
+"./Gunbird (World).mra",
+1
+],
+[
+"samuraia",
+"Psikyo",
+"vertical (ccw)",
+"./Samurai Aces (World).mra",
+1
+],
+[
+"s1945",
+"Psikyo",
+"vertical (ccw)",
+"./Strikers 1945 (World).mra",
+1
+],
+[
+"dragnblz",
+"PsikyoSH2",
+"Vertical (CCW)",
+"./Dragon Blaze.mra",
+1
+],
+[
+"gnbarich",
+"PsikyoSH2",
+"Vertical (CCW)",
+"./Gunbarich.mra",
+1
+],
+[
+"gunbird2",
+"PsikyoSH2",
+"Vertical (CCW)",
+"./Gunbird 2 (set 1).mra",
+1
+],
+[
+"sbomber",
+"PsikyoSH2",
+"Vertical (CCW)",
+"./Space Bomber (ver. B).mra",
+1
+],
+[
+"s1945ii",
+"PsikyoSH2",
+"Vertical (CCW)",
+"./Strikers 1945 II.mra",
+1
+],
+[
+"s1945iii",
+"PsikyoSH2",
+"Vertical (CCW)",
+"./Strikers 1945 III.mra",
+1
+],
+[
+"psychic5",
+"Psychic5",
+"vertical(ccw)",
+"./Psychic 5 (World).mra",
+1
+],
+[
+"sqbert",
+"qbert",
+"vertical (ccw)",
+"./Faster, Harder, More Challenging Q`Bert (prototype).mra",
+1
+],
+[
+"mplanets",
+"qbert",
+"vertical (ccw)",
+"./Mad Planets.mra",
+1
+],
+[
+"qbertqub",
+"qbert",
+"vertical (ccw)",
+"./QBert Qubes.mra",
+1
+],
+[
+"complexx",
+"Qix",
+"vertical (ccw)",
+"./Complex X.mra",
+1
+],
+[
+"qix2",
+"Qix",
+"vertical (ccw)",
+"./Qix II (Tournament).mra",
+1
+],
+[
+"qix",
+"Qix",
+"vertical (ccw)",
+"./Qix.mra",
+1
+],
+[
+"slither",
+"Qix",
+"vertical (ccw)",
+"./Slither.mra",
+1
+],
+[
+"sdungeon",
+"Qix",
+"vertical (ccw)",
+"./Space Dungeon.mra",
+1
+],
+[
+"elecyoyo",
+"Qix",
+"vertical (ccw)",
+"./The Electric Yo-Yo.mra",
+1
+],
+[
+"raidendx",
+"Raiden2",
+"vertical (ccw)",
+"./Raiden DX (UK).mra",
+1
+],
+[
+"raiden2",
+"Raiden2",
+"vertical (ccw)",
+"./Raiden II (US, set 1).mra",
+1
+],
+[
+"ringking",
+"ringking",
+"vertical (cw)",
+"./Ring King (US set 1).mra",
+1
+],
+[
+"playball",
+"robotron",
+"vertical (ccw)",
+"./Playball (Prototype).mra",
+1
+],
+[
+"sinistar",
+"robotron",
+"vertical (ccw)",
+"./Sinistar.mra",
+1
+],
+[
+"scotrsht",
+"ScooterShooter",
+"vertical (cw)",
+"./Scooter Shooter.mra",
+1
+],
+[
+"amidars",
+"scramble",
+"vertical (cw)",
+"./Amidar (Scramble).mra",
+1
+],
+[
+"anteater",
+"scramble",
+"vertical (cw)",
+"./Anteater.mra",
+1
+],
+[
+"armorcar",
+"scramble",
+"vertical (cw)",
+"./Armored Car.mra",
+1
+],
+[
+"atlantis2",
+"scramble",
+"vertical (cw)",
+"./Battle of Atlantis.mra",
+1
+],
+[
+"calipso",
+"scramble",
+"vertical (cw)",
+"./Calipso.mra",
+1
+],
+[
+"scramble",
+"scramble",
+"vertical (cw)",
+"./Cavelon.mra",
+1
+],
+[
+"losttomb",
+"scramble",
+"vertical (cw)",
+"./Lost Tomb.mra",
+1
+],
+[
+"mars",
+"scramble",
+"vertical (cw)",
+"./Mars.mra",
+1
+],
+[
+"mimonscr",
+"scramble",
+"vertical (cw)",
+"./Mighty Monkey (Scramble Hardware) [bl].mra",
+1
+],
+[
+"minefld",
+"scramble",
+"vertical (cw)",
+"./Minefield.mra",
+1
+],
+[
+"moonwar",
+"scramble",
+"vertical (cw)",
+"./Moon War.mra",
+1
+],
+[
+"rescue",
+"scramble",
+"vertical (cw)",
+"./Rescue.mra",
+1
+],
+[
+"scramble",
+"scramble",
+"vertical (cw)",
+"./Scramble (Stern, Set 1).mra",
+1
+],
+[
+"spdcoin",
+"scramble",
+"vertical (cw)",
+"./Speed Coin.mra",
+1
+],
+[
+"scobra",
+"scramble",
+"vertical (cw)",
+"./Super Cobra.mra",
+1
+],
+[
+"tazmania",
+"scramble",
+"vertical (cw)",
+"./Tazz-Mania (Set 1).mra",
+1
+],
+[
+"theend",
+"scramble",
+"vertical (cw)",
+"./The End.mra",
+1
+],
+[
+"turtles",
+"scramble",
+"vertical (cw)",
+"./Turtles.mra",
+1
+],
+[
+"tacscan",
+"SegaG80V",
+"vertical (ccw)",
+"./Tac-Scan.mra",
+1
+],
+[
+"blockgal",
+"segasys1",
+"vertical (cw)",
+"./Block Gal.mra",
+1
+],
+[
+"mrviking",
+"segasys1",
+"vertical (ccw)",
+"./Mister Viking (315-5041).mra",
+1
+],
+[
+"raflesia",
+"segasys1",
+"vertical (ccw)",
+"./Rafflesia (315-5162).mra",
+1
+],
+[
+"regulus",
+"segasys1",
+"vertical (ccw)",
+"./Regulus (315-5033, Rev A).mra",
+1
+],
+[
+"upndown",
+"segasys1",
+"vertical (ccw)",
+"./Up'n Down.mra",
+1
+],
+[
+"wmatch",
+"segasys1",
+"vertical (ccw)",
+"./Water Match (315-5064).mra",
+1
+],
+[
+"turbo",
+"segavco",
+"vertical (ccw)",
+"./Turbo (program 1513-1515).mra",
+1
+],
+[
+"carnival",
+"SegaVICZ80",
+"vertical (ccw)",
+"./Carnival.mra",
+1
+],
+[
+"pulsar",
+"SegaVICZ80",
+"vertical (ccw)",
+"./Pulsar.mra",
+1
+],
+[
+"skysmash",
+"SkySmasher",
+"vertical (ccw)",
+"./Sky Smasher.mra",
+1
+],
+[
+"alcon",
+"SlapFight",
+"vertical (cw)",
+"./Alcon Bootleg.mra",
+1
+],
+[
+"tigerhb1",
+"SlapFight",
+"vertical (cw)",
+"./Tiger Heli Bootleg.mra",
+1
+],
+[
+"megrescu",
+"SMS",
+"vertical (cw)",
+"./Megumi Rescue (Japan).mra",
+1
+],
+[
+"ridleofp",
+"SMS",
+"vertical (cw)",
+"./Riddle of Pythagoras (Japan).mra",
+1
+],
+[
+"fantasyu",
+"SNK6502",
+"vertical (cw)",
+"./Fantasy.mra",
+1
+],
+[
+"nibbler",
+"SNK6502",
+"vertical (cw)",
+"./Nibbler.mra",
+1
+],
+[
+"pballoon",
+"SNK6502",
+"vertical (cw)",
+"./Pioneer Balloon.mra",
+1
+],
+[
+"sasuke",
+"SNK6502",
+"vertical (cw)",
+"./Sasuke Vs. Commander.mra",
+1
+],
+[
+"satansat",
+"SNK6502",
+"vertical (cw)",
+"./Satan Of Saturn.mra",
+1
+],
+[
+"vanguard",
+"SNK6502",
+"vertical (cw)",
+"./Vanguard.mra",
+1
+],
+[
+"aso",
+"SNK_TripleZ80",
+"vertical (ccw)",
+"./ASO.mra",
+1
+],
+[
+"SpaceDemon",
+"SpaceFirebird",
+"vertical (ccw)",
+"./Space Demon.mra",
+1
+],
+[
+"spacefb",
+"SpaceFirebird",
+"vertical (ccw)",
+"./Space Firebird.mra",
+1
+],
+[
+"ballbomb",
+"spaceinvaders",
+"vertical (ccw)",
+"./Balloon Bomber.mra",
+1
+],
+[
+"cosmo",
+"spaceinvaders",
+"vertical (cw)",
+"./Cosmo.mra",
+1
+],
+[
+"galxwars",
+"spaceinvaders",
+"vertical (ccw)",
+"./Galaxy Wars (Universal, Set 1).mra",
+1
+],
+[
+"lagunar",
+"spaceinvaders",
+"vertical (cw)",
+"./Laguna Racer.mra",
+1
+],
+[
+"lrescue",
+"spaceinvaders",
+"vertical (ccw)",
+"./Lunar Rescue.mra",
+1
+],
+[
+"lupin3a",
+"spaceinvaders",
+"vertical (ccw)",
+"./Lupin III (Set 2).mra",
+1
+],
+[
+"polaris",
+"spaceinvaders",
+"vertical (ccw)",
+"./Polaris.mra",
+1
+],
+[
+"shuffle",
+"spaceinvaders",
+"vertical (cw)",
+"./Shuffleboard.mra",
+1
+],
+[
+"schaser",
+"spaceinvaders",
+"vertical (ccw)",
+"./Space Chaser.mra",
+1
+],
+[
+"invadpt2",
+"spaceinvaders",
+"vertical (ccw)",
+"./Space Invaders Part II (Taito, Bigger ROMs).mra",
+1
+],
+[
+"vortex",
+"spaceinvaders",
+"vertical (ccw)",
+"./Vortex.mra",
+1
+],
+[
+"mahoudai",
+"sstriker_mister",
+"Vertical (CCW)",
+"./Mahou Daisakusen (Japan).mra",
+1
+],
+[
+"baluba",
+"starforce",
+"vertical (cw)",
+"./Baluba-louk no Densetsu (Japan).mra",
+1
+],
+[
+"starforc",
+"starforce",
+"vertical (cw)",
+"./Star Force.mra",
+1
+],
+[
+"sbrkout",
+"superbreakout",
+"vertical (ccw)",
+"./Super Breakout (Rev 04).mra",
+1
+],
+[
+"asuka",
+"TaitoAsuka",
+"vertical",
+"./Asuka & Asuka (World).mra",
+1
+],
+[
+"galmedes",
+"TaitoAsuka",
+"vertical",
+"./Galmedes (Japan).mra",
+1
+],
+[
+"mofflott",
+"TaitoAsuka",
+"vertical",
+"./Maze of Flott (Japan).mra",
+1
+],
+[
+"earthjkr",
+"TaitoAsuka",
+"vertical",
+"./U.N. Defense Force - Earth Joker (US-Japan, set 1).mra",
+1
+],
+[
+"ssi",
+"TaitoF2",
+"vertical (ccw)",
+"./Super Space Invaders '91 (World, revised code, Rev 1).mra",
+1
+],
+[
+"adcanoe",
+"TaitoSJ",
+"vertical (cw)",
+"./Adventure Canoe.mra",
+1
+],
+[
+"alpine",
+"TaitoSJ",
+"vertical (ccw)",
+"./Alpine Ski.mra",
+1
+],
+[
+"bioatack",
+"TaitoSJ",
+"vertical (ccw)",
+"./Bio Attack.mra",
+1
+],
+[
+"frontlin",
+"TaitoSJ",
+"vertical (ccw)",
+"./Front Line.mra",
+1
+],
+[
+"hwrace",
+"TaitoSJ",
+"vertical (ccw)",
+"./High Way Race.mra",
+1
+],
+[
+"spacecr",
+"TaitoSJ",
+"vertical (cw)",
+"./Space Cruiser.mra",
+1
+],
+[
+"waterski",
+"TaitoSJ",
+"vertical (ccw)",
+"./Water Ski.mra",
+1
+],
+[
+"wwestern",
+"TaitoSJ",
+"vertical (ccw)",
+"./Wild Western.mra",
+1
+],
+[
+"tankbatt",
+"TankBattalion",
+"vertical (cw)",
+"./Tank Battalion.mra",
+1
+],
+[
+"timeplt",
+"timepilot",
+"vertical (cw)",
+"./Time Pilot.mra",
+1
+],
+[
+"tp84",
+"TimePilot84",
+"vertical (cw)",
+"./Time Pilot '84 (Set 1).mra",
+1
+],
+[
+"tp84a",
+"TimePilot84",
+"vertical (cw)",
+"./Time Pilot '84 (Set 2).mra",
+1
+],
+[
+"tp84b",
+"TimePilot84",
+"vertical (cw)",
+"./Time Pilot '84 (Set 3).mra",
+1
+],
+[
+"tnk3",
+"TNKIII",
+"vertical (cw)",
+"./TNKIII.mra",
+1
+],
+[
+"toobin",
+"Toobin",
+"vertical (ccw)",
+"./Toobin.mra",
+1
+],
+[
+"shtrider",
+"traverseusa",
+"vertical (cw)",
+"./Shot Rider (B-Board 89624B-1).mra",
+1
+],
+[
+"travrusa",
+"traverseusa",
+"vertical (cw)",
+"./Traverse USA- Zippy Race (US).mra",
+1
+],
+[
+"truxton2",
+"truxton2",
+"Vertical (CW)",
+"./Truxton II - Tatsujin Oh.mra",
+1
+],
+[
+"tutankhm",
+"Tutankham",
+"vertical (cw)",
+"./Tutankham.mra",
+1
+],
+[
+"omegaf",
+"UPLFramebuffer",
+"vertical",
+"./Omega Fighter.mra",
+1
+],
+[
+"vaportra",
+"vaportra_mister",
+"Vertical (CCW)",
+"./Vapor Trail - Hyper Offence Formation (World, Rev. 1).mra",
+1
+],
+[
+"dogfight",
+"Vastar",
+"vertical (ccw)",
+"./Dog Fight.mra",
+1
+],
+[
+"moguchan",
+"Vastar",
+"vertical (ccw)",
+"./Mogu Chan.mra",
+1
+],
+[
+"pprobe",
+"Vastar",
+"vertical (cw)",
+"./Planet Probe.mra",
+1
+],
+[
+"percuss",
+"Vastar",
+"vertical (ccw)",
+"./The Percussor.mra",
+1
+],
+[
+"vastar",
+"Vastar",
+"vertical (ccw)",
+"./Vastar.mra",
+1
+],
+[
+"zodiack",
+"Vastar",
+"vertical (ccw)",
+"./Zodiack.mra",
+1
+],
+[
+"xevious",
+"xevious",
+"vertical (cw)",
+"./Xevious.mra",
+1
+],
+[
+"futspy",
+"zaxxon",
+"vertical (cw)",
+"./Future Spy (315-5061).mra",
+1
+],
+[
+"zigzagb",
+"zigzag",
+"vertical (cw)",
+"./Zig Zag (Dig Dug Conversion) [bl].mra",
+1
+]
+]
