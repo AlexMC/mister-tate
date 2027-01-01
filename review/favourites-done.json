@@ -1,0 +1,44 @@
+{
+ "1941": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "1941 384x224 59.6373 Hz, out 262 lines, frames 120 late 0 missed 0, work 2.51 max 3.31 ms, phase -0.04..0.04 ms, fixes 1, fb 1"
+ },
+ "19xx": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "19xx 384x224 59.6369 Hz, out 262 lines, frames 120 late 0 missed 0, work 2.59 max 3.32 ms, phase -0.04..0.02 ms, fixes 1, fb 1"
+ },
+ "airduelm72": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "airduelm72 358x240 55.2115 Hz, out 283 lines, frames 111 late 5 missed 0, work 2.99 max 4.73 ms, phase 0.02..0.10 ms, fixes 1, fb 1"
+ },
+ "amatelas": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "amatelas 256x224 59.4086 Hz, out 263 lines, frames 119 late 0 missed 0, work 1.74 max 2.14 ms, phase 0.04..0.16 ms, fixes 1, fb 1"
+ },
+ "arkanoidj": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "arkanoidj 256x225 59.1855 Hz, out 264 lines, frames 118 late 0 missed 0, work 1.81 max 2.21 ms, phase -0.04..0.03 ms, fixes 1, fb 1"
+ },
+ "armedf": {
+  "look": "good",
+  "then": "stop",
+  "notes": "",
+  "flip": 0,
+  "stats": "armedf 320x240 58.9500 Hz, out 265 lines, frames 118 late 0 missed 0, work 2.28 max 3.17 ms, phase -0.54..-0.47 ms, fixes 0, fb 1"
+ }
+}
