@@ -21,7 +21,7 @@ async def enable(extra):
     return await cab('run',f"sh /media/fat/tate/install.sh on {' '.join(ok)} >/dev/null; grep -c 'main=tate' /media/fat/MiSTer.ini; cat /tmp/CORENAME")
 async def save():
     json.dump(res,open(RES,'w'),indent=1)
-    head=[l for l in open(R+'/tools/games.txt') if l[0]=='#' or l.startswith('QuarterUp')]
+    head=[l for l in open(R+'/tools/games.txt') if l[0]=='#' or ' on=0' in l]
     open(R+'/tools/games.txt','w').write(''.join(head)+''.join(f'{s} flip={f}\n' for s,f in sorted(flips.items())))
     await cab('put','tools/games.txt','/media/fat/tate/games.txt')
 def form(name,pos,extra):

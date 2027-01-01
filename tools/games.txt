@@ -2,6 +2,8 @@
 # flip=1 turns the other way; on=0 leaves it alone; lines=224|232|240; sharp, smooth, x, y, behind (ms)
 # turns its own picture
 QuarterUp_OutZone on=0
+# a horizontal game; its MRA says vertical by mistake (the cocktail sets are vertical)
+atetris on=0
 1941 flip=0
 1942 flip=1
 1943 flip=1
@@ -10,7 +12,6 @@ airduelm72 flip=0
 amatelas flip=0
 arkanoidj flip=1
 armedf flip=0
-atetris flip=0
 avengers flip=1
 batriderj flip=0
 battroad flip=1
@@ -31,7 +32,7 @@ driftout flip=0
 drtoppel flip=1
 dspirit flip=1
 esprade flip=0
-exedexes flip=0
+exedexes flip=1
 extrmatn flip=0
 feversos flip=0
 frogger flip=1
@@ -58,7 +59,7 @@ mx5000 flip=1
 outzone flip=0
 pacmania flip=0
 pacplus flip=1
-plusalph flip=0
+plusalph flip=1
 puckman flip=1
 qbert flip=0
 raiden flip=0

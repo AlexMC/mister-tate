@@ -40,5 +40,474 @@
   "notes": "",
   "flip": 0,
   "stats": "armedf 320x240 58.9500 Hz, out 265 lines, frames 118 late 0 missed 0, work 2.28 max 3.17 ms, phase -0.54..-0.47 ms, fixes 0, fb 1"
+ },
+ "atetris": {
+  "look": "left alone",
+  "then": "next",
+  "notes": "horizontal game; the MRA is labelled vertical by mistake",
+  "flip": 0,
+  "stats": "atetris 337x240 59.6614 Hz, out 262 lines, frames 120 late 0 missed 0, work 2.55 max 3.17 ms, phase -0.04..0.02 ms, fixes 1, fb 1"
+ },
+ "avengers": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "avengers 256x240 56.0028 Hz, out 279 lines, frames 112 late 0 missed 0, work 1.81 max 2.25 ms, phase 0.05..0.13 ms, fixes 1, fb 1"
+ },
+ "batriderj": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "batriderj 320x240 59.4103 Hz, out 263 lines, frames 119 late 0 missed 0, work 2.30 max 3.16 ms, phase -0.05..0.01 ms, fixes 1, fb 1"
+ },
+ "battroad": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "battroad 256x240 55.4078 Hz, out 282 lines, frames 111 late 1 missed 0, work 1.86 max 4.13 ms, phase -0.05..0.02 ms, fixes 1, fb 1"
+ },
+ "bbakraidj": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "bbakraidj 320x240 59.4100 Hz, out 263 lines, frames 120 late 0 missed 0, work 2.43 max 3.57 ms, phase -0.06..0.02 ms, fixes 1, fb 1"
+ },
+ "bgaregga": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "bgaregga 320x240 59.4103 Hz, out 263 lines, frames 119 late 2 missed 0, work 2.44 max 4.14 ms, phase -0.03..0.05 ms, fixes 1, fb 1"
+ },
+ "blazer": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "blazer 288x224 60.5998 Hz, out 258 lines, frames 122 late 0 missed 0, work 1.88 max 2.32 ms, phase 0.03..0.10 ms, fixes 1, fb 1"
+ },
+ "block": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "block 358x240 57.4439 Hz, out 272 lines, frames 115 late 0 missed 0, work 2.73 max 3.59 ms, phase -0.03..0.07 ms, fixes 1, fb 1"
+ },
+ "centiped": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "centiped 257x240 59.8855 Hz, out 261 lines, frames 120 late 0 missed 0, work 2.07 max 2.58 ms, phase -0.04..0.03 ms, fixes 1, fb 1"
+ },
+ "clubpacm": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "clubpacm 288x224 59.9843 Hz, out 261 lines, frames 120 late 0 missed 0, work 1.92 max 2.45 ms, phase -0.01..0.09 ms, fixes 1, fb 1"
+ },
+ "contra": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "contra 280x224 59.1860 Hz, out 264 lines, frames 118 late 0 missed 0, work 1.92 max 2.49 ms, phase -0.07..-0.00 ms, fixes 1, fb 1"
+ },
+ "dangseed": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "dangseed 288x224 60.6002 Hz, out 258 lines, frames 122 late 0 missed 0, work 2.00 max 3.53 ms, phase 0.02..0.11 ms, fixes 1, fb 1"
+ },
+ "desertbr": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "desertbr 320x224 57.2521 Hz, out 273 lines, frames 115 late 0 missed 0, work 2.14 max 3.21 ms, phase -0.02..0.05 ms, fixes 1, fb 1"
+ },
+ "dimahoo": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "dimahoo 384x224 59.6369 Hz, out 262 lines, frames 120 late 0 missed 0, work 2.29 max 2.82 ms, phase 0.01..0.09 ms, fixes 1, fb 1"
+ },
+ "donpachi": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "donpachi 320x240 57.4442 Hz, out 272 lines, frames 115 late 0 missed 0, work 2.34 max 3.18 ms, phase 0.05..0.12 ms, fixes 1, fb 1"
+ },
+ "driftout": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "driftout 320x224 60.0552 Hz, out 261 lines, frames 120 late 0 missed 0, work 2.17 max 2.61 ms, phase 0.02..0.11 ms, fixes 1, fb 1"
+ },
+ "drtoppel": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "drtoppel 256x224 59.1864 Hz, late 0 missed 0 (slow to load: first try timed out)"
+ },
+ "dspirit": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "dspirit 288x224 60.6009 Hz, out 258 lines, frames 122 late 0 missed 0, work 1.90 max 2.25 ms, phase -0.01..0.05 ms, fixes 0, fb 1"
+ },
+ "esprade": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "esprade 320x240 57.4443 Hz, out 272 lines, frames 115 late 0 missed 0, work 2.38 max 2.72 ms, phase -0.01..0.07 ms, fixes 1, fb 1"
+ },
+ "exedexes": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "exedexes 256x224 59.6380 Hz, out 262 lines, frames 120 late 0 missed 0, work 1.77 max 2.29 ms, phase -0.09..-0.02 ms, fixes 1, fb 1"
+ },
+ "extrmatn": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "extrmatn 256x224 59.1857 Hz, out 264 lines, frames 119 late 0 missed 0, work 1.78 max 2.93 ms, phase -0.09..-0.03 ms, fixes 1, fb 1"
+ },
+ "feversos": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "feversos 320x240 57.4454 Hz, out 272 lines, frames 115 late 0 missed 0, work 2.30 max 3.08 ms, phase -0.08..-0.01 ms, fixes 1, fb 1"
+ },
+ "frogger": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "frogger 256x224 60.6054 Hz, out 258 lines, frames 121 late 0 missed 0, work 1.65 max 2.00 ms, phase -0.01..0.06 ms, fixes 1, fb 1"
+ },
+ "galaga88": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "galaga88 288x224 60.5996 Hz, out 258 lines, frames 122 late 1 missed 0, work 2.13 max 4.22 ms, phase 0.34..0.43 ms, fixes 0, fb 1"
+ },
+ "gbusters": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "gbusters 320x224 59.1848 Hz, out 264 lines, frames 118 late 0 missed 0, work 2.00 max 2.45 ms, phase 0.01..0.09 ms, fixes 1, fb 1"
+ },
+ "gemini": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "gemini 256x224 59.1850 Hz, out 264 lines, frames 119 late 0 missed 0, work 1.67 max 2.25 ms, phase -0.06..0.01 ms, fixes 1, fb 1"
+ },
+ "gunfront": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "gunfront 320x224 60.0558 Hz, out 261 lines, frames 120 late 0 missed 0, work 2.13 max 3.06 ms, phase 0.02..0.09 ms, fixes 1, fb 1"
+ },
+ "guwange": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "guwange 320x240 57.4453 Hz, out 272 lines, frames 115 late 0 missed 0, work 2.34 max 2.80 ms, phase -0.09..-0.00 ms, fixes 1, fb 1"
+ },
+ "gyruss": {
+  "look": "good",
+  "controls": "yes",
+  "notes": "official core Gyruss_20261029.rbf; the DB9 builds of 2026-09-30 and 2026-10-24 ignore the switch to the scaler",
+  "flip": 1,
+  "stats": "gyruss 256x224 60.6057 Hz, out 258 lines, frames 122 late 0 missed 0, work 1.55 max 2.04 ms, phase -0.03..0.02 ms, fixes 1, fb 1"
+ },
+ "hamaway": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "hamaway 320x224 57.2523 Hz, out 273 lines, frames 115 late 0 missed 0, work 1.98 max 3.69 ms, phase -0.10..-0.04 ms, fixes 1, fb 1"
+ },
+ "hbarrel": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "hbarrel 256x240 57.4446 Hz, out 272 lines, frames 115 late 0 missed 0, work 1.93 max 2.66 ms, phase -0.38..-0.33 ms, fixes 0, fb 1"
+ },
+ "ikari": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "ikari 288x216 61.4724 Hz, out 255 lines, frames 123 late 0 missed 0, work 1.87 max 2.22 ms, phase -0.03..0.04 ms, fixes 1, fb 1"
+ },
+ "invaders": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "invaders 260x224 59.6373 Hz, out 262 lines, frames 120 late 0 missed 0, work 1.96 max 2.57 ms, phase -0.06..0.01 ms, fixes 1, fb 1"
+ },
+ "jin": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "jin 306x233 60.0967 Hz, out 260 lines, frames 120 late 0 missed 0, work 2.16 max 2.85 ms, phase -0.28..-0.20 ms, fixes 0, fb 1"
+ },
+ "journey": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "journey 358x240 59.7450 Hz, out 262 lines, frames 120 late 1 missed 0, work 2.53 max 4.13 ms, phase 0.01..0.09 ms, fixes 1, fb 1"
+ },
+ "ktiger": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "ktiger 320x240 54.8767 Hz, out 285 lines, frames 110 late 0 missed 0, work 2.28 max 2.91 ms, phase 0.03..0.10 ms, fixes 1, fb 1"
+ },
+ "legionj2": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "legionj2 288x224 58.9504 Hz, out 265 lines, frames 118 late 0 missed 0, work 2.10 max 3.05 ms, phase -0.02..0.05 ms, fixes 1, fb 1"
+ },
+ "lethalth": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "lethalth 319x240 60.0131 Hz, out 261 lines, frames 120 late 0 missed 0, work 2.56 max 3.64 ms, phase -0.46..-0.38 ms, fixes 0, fb 1"
+ },
+ "lwings": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "lwings 256x240 55.4075 Hz, out 282 lines, frames 111 late 0 missed 0, work 1.80 max 2.28 ms, phase 0.01..0.08 ms, fixes 1, fb 1"
+ },
+ "mercs": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "mercs 384x224 59.6371 Hz, out 262 lines, frames 120 late 2 missed 0, work 2.62 max 4.24 ms, phase -0.04..0.03 ms, fixes 1, fb 1"
+ },
+ "mx5000": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "mx5000 280x224 59.1847 Hz, out 264 lines, frames 118 late 0 missed 0, work 1.94 max 2.44 ms, phase 0.01..0.08 ms, fixes 1, fb 1"
+ },
+ "pacmania": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "pacmania 288x224 60.6007 Hz, out 258 lines, frames 122 late 0 missed 0, work 2.02 max 2.46 ms, phase -0.02..0.06 ms, fixes 1, fb 1"
+ },
+ "pacplus": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "pacplus 288x224 59.9844 Hz, out 261 lines, frames 120 late 0 missed 0, work 2.02 max 2.27 ms, phase -0.02..0.05 ms, fixes 1, fb 1"
+ },
+ "plusalph": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "plusalph 256x224 56.2050 Hz, out 278 lines, frames 112 late 0 missed 0, work 1.76 max 2.44 ms, phase -0.04..0.04 ms, fixes 1, fb 1"
+ },
+ "puckman": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "puckman 288x224 59.9841 Hz, out 261 lines, frames 120 late 1 missed 0, work 2.01 max 3.73 ms, phase -0.02..0.07 ms, fixes 1, fb 1"
+ },
+ "qbert": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "qbert 250x240 61.4191 Hz, out 255 lines, frames 123 late 0 missed 0, work 2.07 max 3.47 ms, phase -0.01..0.04 ms, fixes 1, fb 1"
+ },
+ "rallybik": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "rallybik 320x240 55.1615 Hz, out 284 lines, frames 111 late 1 missed 0, work 2.26 max 4.10 ms, phase -0.06..0.02 ms, fixes 1, fb 1"
+ },
+ "samesame2": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "samesame2 320x240 57.6127 Hz, out 272 lines, frames 115 late 0 missed 0, work 2.42 max 2.87 ms, phase -0.06..0.02 ms, fixes 1, fb 1"
+ },
+ "scontra": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "scontra 320x224 59.1850 Hz, out 264 lines, frames 118 late 0 missed 0, work 2.05 max 2.32 ms, phase 0.01..0.07 ms, fixes 1, fb 1"
+ },
+ "searchar": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "searchar 256x224 59.1852 Hz, out 264 lines, frames 119 late 0 missed 0, work 1.69 max 3.31 ms, phase 0.00..0.06 ms, fixes 1, fb 1"
+ },
+ "shienryu": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "shienryu 320x240 59.8260 Hz, out 262 lines, frames 120 late 0 missed 0, work 2.34 max 3.15 ms, phase -0.04..0.03 ms, fixes 1, fb 1"
+ },
+ "skyadvnt": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "skyadvnt 256x224 59.1861 Hz, out 264 lines, frames 119 late 0 missed 0, work 1.67 max 2.37 ms, phase -0.05..0.02 ms, fixes 1, fb 1"
+ },
+ "slapfighb1": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "slapfighb1 284x240 56.9160 Hz, out 275 lines, frames 114 late 0 missed 0, work 2.08 max 2.45 ms, phase -0.03..0.03 ms, fixes 1, fb 1"
+ },
+ "sonicbom": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "sonicbom 320x224 60.0518 Hz, out 261 lines, frames 120 late 0 missed 0, work 2.12 max 2.74 ms, phase -0.07..-0.00 ms, fixes 1, fb 1"
+ },
+ "srumbler": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "srumbler 352x240 57.4451 Hz, out 272 lines, frames 115 late 0 missed 0, work 2.59 max 3.25 ms, phase -0.10..-0.03 ms, fixes 1, fb 1"
+ },
+ "starjack": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "starjack 240x224 60.0510 Hz, out 261 lines, frames 120 late 0 missed 0, work 1.84 max 2.15 ms, phase -0.00..0.08 ms, fixes 1, fb 1"
+ },
+ "superpac": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "superpac 289x224 60.8308 Hz, out 257 lines, frames 122 late 1 missed 0, work 2.08 max 4.02 ms, phase -0.02..0.05 ms, fixes 1, fb 1"
+ },
+ "swat": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "swat 240x224 60.0522 Hz, out 261 lines, frames 120 late 0 missed 0, work 1.80 max 2.37 ms, phase -0.06..0.02 ms, fixes 1, fb 1"
+ },
+ "sxevious": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "sxevious 288x224 59.1849 Hz, out 264 lines, frames 119 late 0 missed 0, work 2.00 max 2.46 ms, phase -0.47..-0.39 ms, fixes 0, fb 1"
+ },
+ "szaxxon": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "szaxxon 256x224 59.1849 Hz, out 264 lines, frames 118 late 0 missed 0, work 1.66 max 2.22 ms, phase 0.00..0.08 ms, fixes 1, fb 1"
+ },
+ "terracre": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "terracre 256x224 59.4102 Hz, out 263 lines, frames 119 late 0 missed 0, work 1.83 max 2.30 ms, phase -0.05..0.03 ms, fixes 1, fb 1"
+ },
+ "timesold": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "timesold 256x224 59.1846 Hz, out 264 lines, frames 118 late 0 missed 0, work 1.65 max 2.15 ms, phase 0.00..0.08 ms, fixes 1, fb 1"
+ },
+ "tnextspcj": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "tnextspcj 256x224 59.1855 Hz, out 264 lines, frames 14 late 0 missed 0, work 1.85 max 2.92 ms, phase 0.00..0.00 ms, fixes 0, fb 1"
+ },
+ "varth": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "varth 384x224 59.6375 Hz, out 262 lines, frames 120 late 0 missed 0, work 2.59 max 2.97 ms, phase -0.03..0.04 ms, fixes 1, fb 1"
+ },
+ "vimanaj": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "vimanaj 320x240 57.6131 Hz, out 272 lines, frames 115 late 0 missed 0, work 2.30 max 2.74 ms, phase -0.08..-0.01 ms, fixes 1, fb 1"
+ },
+ "wndrplnt": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 0,
+  "stats": "wndrplnt 256x240 57.4452 Hz, out 272 lines, frames 115 late 0 missed 0, work 1.90 max 2.44 ms, phase -0.03..0.03 ms, fixes 1, fb 1"
+ },
+ "zaxxon": {
+  "look": "good",
+  "then": "next",
+  "notes": "",
+  "flip": 1,
+  "stats": "zaxxon 256x224 59.1846 Hz, out 264 lines, frames 119 late 0 missed 0, work 1.69 max 3.19 ms, phase -0.02..0.06 ms, fixes 1, fb 1"
  }
 }

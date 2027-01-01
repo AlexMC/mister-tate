@@ -42,3 +42,9 @@ Never replace `MiSTer_tate` while a game is using it: the cabinet restarted once
 
 `src/` is the code, `patches/main.patch` the hooks in Main (FPGA lock taken from LinkSync), `tests/turn_test.cpp` checks
 the turning against a plain reference. GPL-3.0, as Main.
+
+## Cores that do not take part
+- Gyruss: the DB9 builds (2026-09-30, 2026-10-24) keep sending their own picture whatever Main asks. Sign: `phase` stuck at
+  about -4.3 ms and `fixes` counting up in `/tmp/tate.stats`. The official core works, so the cab has
+  `_Arcade/cores/Gyruss_20261029.rbf` beside the DB9 one; Main takes the latest date. A newer DB9 build would win again.
+  Undo: delete that file.
