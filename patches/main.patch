@@ -163,7 +163,7 @@ index d52bd41..ec99efd 100644
  
  		scheduler_yield();
 diff --git a/user_io.cpp b/user_io.cpp
-index ff84a3f..af6b559 100644
+index ff84a3f..bc476d5 100644
 --- a/user_io.cpp
 +++ b/user_io.cpp
 @@ -42,6 +42,7 @@
@@ -179,12 +179,12 @@ index ff84a3f..af6b559 100644
  		mgl_get()->timer = GetTimer(mgl_get()->item[0].delay * 1000);
  	}
 +
-+	if (core_type == CORE_TYPE_8BIT && !is_menu()) tate_init();
++	if (core_type == CORE_TYPE_8BIT && !is_menu()) tate_init(path);
  }
  
  static int joyswap = 0;
 diff --git a/video.cpp b/video.cpp
-index 2366a3b..4bd6547 100644
+index 2366a3b..3a978e0 100644
 --- a/video.cpp
 +++ b/video.cpp
 @@ -21,6 +21,7 @@
@@ -221,28 +221,45 @@ index 2366a3b..4bd6547 100644
  	else if (vm->param.pr != 0) pr_flags = 0b01001000; // manual pixel repetition with 2x clock
  	else pr_flags = 0b01000000; // manual pixel repetition
  
-@@ -1761,6 +1765,12 @@ static void hdmi_config_set_mode(vmode_custom_t *vm)
+@@ -1761,6 +1765,29 @@ static void hdmi_config_set_mode(vmode_custom_t *vm)
  	last_vic_mode = vic_mode;
  }
  
-+void video_tate_output(int on)
++// t: width, hfp, hs, hbp, height, vfp, vs, vbp of our picture, NULL when it goes away. The next
++// user_io_send_buttons() makes the FPGA take the new pixel clock.
++void video_tate_output(const int *t, double fpix)
 +{
-+	tate_output = on;
++	tate_output = t != NULL;
 +	hdmi_config_set_mode(&v_cur);
++	if (!t) return;
++
++	setPLL(fpix, &v_cur);
++	spi_uio_cmd_cont(UIO_SET_VIDEO);
++	for (int i = 0; i < 8; i++) spi_w(t[i]);
++	for (int i = 9; i < 21; i++)
++	{
++		if (i & 1) spi_w(v_cur.item[i] | 0x4000);
++		else
++		{
++			spi_w(v_cur.item[i]);
++			spi_w(v_cur.item[i] >> 16);
++		}
++	}
++	DisableIO();
 +}
 +
  static void edid_parse_cea_ext(uint8_t *cea)
  {
  	if (cea[2] < 4 || cea[2] > 127) return;
 diff --git a/video.h b/video.h
-index 987dfbc..f165294 100644
+index 987dfbc..26105b2 100644
 --- a/video.h
 +++ b/video.h
 @@ -35,6 +35,7 @@ struct VideoInfo
  extern VideoInfo current_video_info;
  
  bool  video_is_direct();
-+void  video_tate_output(int on);
++void  video_tate_output(const int *t, double fpix);
  
  void  video_init();
  void  video_poll();

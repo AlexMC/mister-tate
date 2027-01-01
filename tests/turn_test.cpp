@@ -1,4 +1,5 @@
 // Compares the NEON turner with a plain reference, on captured frames and random pictures.
+#include <math.h>
 #include "../src/tate_turn.h"
 #include <cstdio>
 #include <cstdlib>
@@ -36,6 +37,6 @@ int main(int ac, char **av)
 		if (w > lim) { printf("FAIL %dx%d n=%d cw=%d sharp=%d worst=%d\n", z[0], z[1], n, cw, sh, w); bad++; }
 	}
 	for (int i = 1; i + 2 < ac; i += 3) { FILE *f = fopen(av[i], "rb"); int w, h; if (!f || fscanf(f, "P6 %d %d 255", &w, &h) != 2) return 1; fgetc(f); V s(w * h * 3); fread(s.data(), 1, s.size(), f); fclose(f); printf("%s worst %d\n", av[i], check(s, w, h, 224, atoi(av[i + 1]), 0, av[i + 2])); }
-	for (double hz : {59.633, 57.448, 60.597, 57.613, 55.161, 59.186, 60.0, 61.03, 54.7}) { Timing t = plan_timing(12.587, 1e6 / hz); printf("%.3f Hz -> %d lines, %.2f px, %.3f kHz\n", hz, t.lines, t.pixels, 12587 / t.pixels); if (!t.lines) bad++; }
+	for (double hz : {59.633, 57.448, 60.597, 57.613, 55.161, 59.186, 60.0, 61.03, 54.7}) { Timing t = plan_timing(1e6 / hz); double khz = t.fpix * 1000 / 803; printf("%.3f Hz -> %d lines, %.4f MHz, %.3f kHz\n", hz, t.lines, t.fpix, khz); if (!t.lines || khz < 15.618 || khz > 15.682 || fabs(khz * 1000 / t.lines - hz) > 1e-6) bad++; }
 	printf(bad ? "%d FAILED\n" : "all ok\n", bad); return bad;
 }

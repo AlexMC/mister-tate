@@ -1,4 +1,9 @@
-# setname options   flip=1 turns the other way; lines=224|232|240; sharp, smooth, x, y, behind (ms)
+# setname (or start of the core's file name), then options
+# flip=1 turns the other way; on=0 leaves it alone; lines=224|232|240; sharp, smooth, x, y, behind (ms)
 1943 flip=1
 dkong flip=1
-ddonpach
+1942 flip=1
+galagamw flip=1
+mspacman flip=1
+# turns its own picture
+QuarterUp_OutZone on=0

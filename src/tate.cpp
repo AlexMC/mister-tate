@@ -1,8 +1,8 @@
 // How it works: the scaler (sys/ascal.vhd) writes every frame the core draws to DDR3, whatever is on
 // screen. A thread copies the finished frame, turns it and draws it in the Linux framebuffer, which the
-// scaler shows at 15 kHz through direct video (Main's vga_fb, as the menu does). The scaler's output is
-// kept a fixed moment behind the core's frame by making the lines of the top part of every frame one pixel
-// longer than the rest. Changing whole frames now and then does the same, but the picture visibly shakes.
+// scaler shows at 15 kHz through direct video (Main's vga_fb, as the menu does). The pixel clock is set so
+// that the output runs at the core's own frame rate. What drift is left is taken out of the vertical blank,
+// a line at a time: lines that change length inside the picture can be seen.
 #include "tate.h"
 #include "tate_turn.h"
 #include <stdio.h>
@@ -16,6 +16,7 @@
 #include <pthread.h>
 #include <sched.h>
 #include <atomic>
+#include <algorithm>
 #include <sys/mman.h>
 #include <sys/ioctl.h>
 #include <sys/stat.h>
@@ -32,28 +33,29 @@
 
 static const uint32_t SCALER_BASE = 0x20000000, SCALER_BUF = 0x800000;
 static const uint32_t FB_GAP = 0x40000;      // between our two pages; keeps the address' low word equal
-static const double FPIX = 12.587;           // MHz, Main's 15 kHz direct-video mode
-// Main's words for that mode (video_set_mode): width 731, hfp 6, hs 60, hbp 3 | height 254, vfp 2, vs 4, vbp 2
-static const int H_FIXED = 731 + 60 + 5, V_FIXED = 254 + 4 + 2;
+static const int V_FIXED = 254 + 4 + 2;       // lines without the front porch
 
-struct Opts { std::atomic<int> on, flip, lines, sharp, smooth, dx, dy, px, rows; std::atomic<double> behind; };
+struct Opts { std::atomic<int> on, flip, lines, sharp, smooth, dx, dy; std::atomic<double> behind; };
 static Opts opt;
 static struct
 {
 	int running;
-	std::atomic<int> quit, want_fb, fb_on, active;
+	std::atomic<int> quit, want_fb, fb_on, active;   // want_fb, fb_on: number of the output plan, 0 for none
 	pthread_t turn, vsync;
 	uint8_t *scaler, *fb;
 	uint32_t fb_addr;
 	int fbdev;
 	std::atomic<double> vs_time;         // last output vsync, us
 	std::atomic<unsigned> vs_count;
-	std::atomic<int> px;                 // pixels per line; 0: leave the lines alone
-	std::atomic<double> longer, frame;   // share of each frame with px + 1, frame time in us
+	std::atomic<int> lines;              // of an output frame; 0 before the plan is made
+	std::atomic<double> fpix;            // MHz
+	std::atomic<int> shift, step;        // lines still to add to (or take from) the blank, at most `step` per frame
+	std::atomic<double> learned;         // the core's frame time in us, once it is known to about 1 ppm
+	double known;                        // the same from an earlier run, 0 if none
 	char name[64];
 } s;
 
-struct Stats { unsigned frames, late, missed; double work, work_max, phase_min, phase_max, hz, longer_min, longer_max; int lines, hfp, w, h; };
+struct Stats { unsigned frames, late, missed; double work, work_max, phase_min, phase_max, hz; int lines, fixes, w, h; };
 static Stats st; static pthread_mutex_t st_mtx = PTHREAD_MUTEX_INITIALIZER;
 static tate::Turner *turner;
 
@@ -71,36 +73,26 @@ static void nap(double us) { if (us > 0) { struct timespec t = { 0, (long)(us * 
 
 static void realtime(int prio)
 {
-	cpu_set_t set; CPU_ZERO(&set); CPU_SET(0, &set);    // Main spins on CPU 1
+	cpu_set_t set; CPU_ZERO(&set); CPU_SET(1, &set);    // with Main, which yields to us; USB interrupts on CPU 0 held frames up by 5 to 40 ms
 	pthread_setaffinity_np(pthread_self(), sizeof(set), &set);
 	struct sched_param sp = {}; sp.sched_priority = prio;
 	if (pthread_setschedparam(pthread_self(), SCHED_FIFO, &sp)) printf("tate: no realtime priority\n");
 }
 
 // ---- the scaler's output ----
-static int out_lines, out_hfp;   // px/rows options: fixed pixels per line and lines per frame, for finding what a monitor holds
-
-static void set_timing(int lines, int hfp, bool all)
+// Main's 15 kHz direct-video mode (731x254 in 800x262) with Candy Cab's 803 pixels per line. More or fewer
+// lines go to the front porch; under 262 the picture area gives some up.
+static int shorter() { return s.lines < 262 ? 262 - s.lines : 0; }
+static void timing(int *t, int extra)
 {
-	out_hfp = hfp;
-	spi_uio_cmd_cont(UIO_SET_VIDEO);
-	spi_w(731); spi_w(hfp);
-	if (all)
-	{
-		int shorter = lines < 262 ? 262 - lines : 0;
-		out_lines = lines;
-		spi_w(60); spi_w(5);
-		spi_w(254 - shorter); spi_w(lines - V_FIXED + shorter); spi_w(4); spi_w(2);
-	}
-	DisableIO();
+	const int w[8] = { 731, 7, 60, 5, 254 - shorter(), s.lines - V_FIXED + shorter() + extra, 4, 2 };
+	memcpy(t, w, sizeof(w));
 }
-
-static void line_length(int px) { if (px - H_FIXED != out_hfp) set_timing(0, px - H_FIXED, false); }
 
 static void *vsync_thread(void *)
 {
 	realtime(7);
-	double even = 0;     // vsync time without the wake-up jitter
+	int extra = 0;
 	while (!s.quit)
 	{
 		uint32_t zero = 0;
@@ -108,19 +100,15 @@ static void *vsync_thread(void *)
 		double t = now_us();
 		if (t - s.vs_time < 2000) nap(2000);   // never spin at realtime priority, whatever the driver does
 		s.vs_time = t; s.vs_count++;
-		int px = s.px; double longer = s.longer;
-		if (!px || !s.fb_on) continue;
-		line_length(longer > .02 ? px + 1 : px);
-		if (longer > .02 && longer < .98) { 
-			// Always on the same line: a place that wanders shows as lines trembling there.
-			even += s.frame;
-			double off = t - even;
-			if (off > 400 || off < -400) even = t; else even += off / 16;
-			double at = even + longer * s.frame;
-			nap(at - 150 - now_us());
-			while (now_us() < at && !s.quit) ;
-			if (s.px == px) line_length(px);
-		}
+		if (!s.fb_on || (!s.shift && !extra)) continue;
+		int left = s.shift, step = s.step;
+		extra = left > step ? step : left < -1 ? -1 : left;
+		nap(3000);                     // inside the picture: the blank of this frame is still to come
+		int w[8]; timing(w, extra);
+		spi_uio_cmd_cont(UIO_SET_VIDEO);
+		for (int i = 0; i < 8; i++) spi_w(w[i]);
+		DisableIO();
+		s.shift -= extra;
 	}
 	return NULL;
 }
@@ -164,11 +152,11 @@ static void show(int page, int source_h, bool all)
 		// 640 x 240 fills a 4:3 tube; the picture (source_h columns by `lines`) gets 3:4 of it
 		int pic = 640 * 9 / 16 * opt.lines / 240, width = (tate::FB_COLS * pic / source_h + 1) & ~1;
 		if (width > 636) width = 636;
-		int shorter = out_lines < 262 ? 262 - out_lines : 0, x = 67 + (640 - width) / 2 + opt.dx, y = 12 - shorter + opt.dy;
+		int x = 67 + (640 - width) / 2 + opt.dx, y = 12 - shorter() + opt.dy;
 		if (x < 0) x = 0;
 		if (x > 731 - width) x = 731 - width;
 		if (y < 0) y = 0;
-		if (y > 14 - shorter) y = 14 - shorter;
+		if (y > 14 - shorter()) y = 14 - shorter();
 		spi_w(tate::FB_COLS); spi_w(tate::FB_ROWS);
 		spi_w(x); spi_w(x + width - 1); spi_w(y); spi_w(y + tate::FB_ROWS - 1);
 		spi_w(tate::FB_STRIDE);
@@ -177,32 +165,34 @@ static void show(int page, int source_h, bool all)
 }
 static void hide() { spi_uio_cmd_cont(UIO_SET_FBUF); spi_w(0); DisableIO(); }
 
-static double wrap(double v, double period) { while (v > period / 2) v -= period; while (v < -period / 2) v += period; return v; }
-
-static double clip(double v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+static double wrap(double v, double period) { return remainder(v, period); }
 
 static void *turn_thread(void *)
 {
 	realtime(6);
-	int last[3], cur = -1, page = 0, steady = 0, geometry = -1, locked = 0;
-	double slow = 0, slow0 = 0, share = 0; int since = 0, back = 0;
+	int last[3], cur = -1, page = 0, steady = 0, geometry = -1, rest = 0, fixes = 0;
 	double recent[5] = {}; unsigned seen = 0;    // phase errors: act on their median, not on one late wake-up
-	double tc = 0, first = 0, period = 0; unsigned n = 0; Head hd = {}; tate::Timing plan = {};
+	double at[90]; int plans = 0;
+	double tc = 0, first = 0, period = 0; unsigned n = 0; Head hd = {};
 	for (int b = 0; b < 3; b++) last[b] = counter(b);
 
 	while (!s.quit)
 	{
 		// The header is written when a frame ends, into the buffer the next one goes to: the finished frame
 		// is in the buffer whose header changed the time before.
-		if (period && tc) nap(tc + period - 500 - now_us());
-		int b = -1; double t0 = now_us();
+		const double wake = period && tc ? tc + period - 500 : 0;
+		if (wake) nap(wake - now_us());
+		int b = -1, polls = 0; const double t0 = now_us();
 		while (b < 0 && !s.quit)
 		{
 			for (int i = 0; i < 3; i++) { int c = counter(i); if (c != last[i]) { last[i] = c; b = i; } }
-			if (b < 0) { if (now_us() - t0 > 200000) break; nap(60); }
+			if (b < 0) { if (now_us() - t0 > 200000) break; nap(60); polls++; }
 		}
 		if (b < 0) { cur = -1; steady = 0; tc = 0; period = 0; continue; }
-		double t = now_us(), gap = t - tc; int done = cur; cur = b;
+		double t = now_us();
+		// Woken late, with the frame already there: when it ended is not known, so keep to the beat.
+		if (wake && !polls && t0 > wake + 300 && t < wake + period * .8) t = wake + 500;
+		const double gap = t - tc; int done = cur; cur = b;
 		if (tc && period && gap > period * 1.5) { pthread_mutex_lock(&st_mtx); st.missed++; pthread_mutex_unlock(&st_mtx); }
 		tc = t;
 		if (done < 0) continue;
@@ -218,26 +208,37 @@ static void *turn_thread(void *)
 		}
 		if (!good || h.w != hd.w || h.h != hd.h)
 		{
-			if (s.active) { s.px = 0; hide(); s.active = 0; s.want_fb = 0; }
+			if (s.active) { hide(); s.active = 0; s.want_fb = 0; }
 			hd = h; steady = 0; period = 0; geometry = -1;
 			if (!good) { hd.w = 0; nap(100000); cur = -1; }
 			continue;
 		}
-		if (!steady++) { first = t; n = 0; continue; }
-		n++;
-		if (steady < 60) continue;
-		if (steady == 60)
+		at[steady++] = t;
+		if (steady < 90) continue;
+		if (steady == 90)
 		{
-			period = (t - first) / n; plan = tate::plan_timing(FPIX, period);
-			printf("tate: %dx%d at %.3f Hz -> %d lines of %.2f pixels\n", h.w, h.h, 1e6 / period, plan.lines, plan.pixels);
-			if (!plan.lines || !turner->setup(h.w, h.h, opt.lines, opt.flip, opt.sharp)) { printf("tate: not supported, left as it is\n"); steady = 1; first = t; n = 0; continue; }
+			// half the frames against the other half: a few late wake-ups do not count
+			for (int i = 0; i < 45; i++) at[i] = at[i + 45] - at[i];
+			std::nth_element(at, at + 22, at + 45);
+			period = at[22] / 45;
+			if (s.known && fabs(s.known / period - 1) < 3e-4) period = s.known;
+			tate::Timing plan = tate::plan_timing(period);
+			printf("tate: %dx%d at %.4f Hz -> %d lines at %.5f MHz\n", h.w, h.h, 1e6 / period, plan.lines, plan.fpix);
+			if (!plan.lines || !turner->setup(h.w, h.h, opt.lines, opt.flip, opt.sharp)) { printf("tate: not supported, left as it is\n"); steady = 0; period = 0; continue; }
 			memset(s.fb, 0, FB_GAP + tate::FB_STRIDE * tate::FB_ROWS);
-			set_timing(plan.lines, (int)plan.pixels + 1 - H_FIXED, true);
-			geometry = -1; locked = 0; seen = 0;
+			s.lines = plan.lines; s.fpix = plan.fpix; s.shift = 0; plans++;
+			geometry = -1; seen = 0; rest = 0;
 		}
-		// a long baseline: the 60 us polling error fades away
-		if (steady % 64 == 0 && gap < period * 1.5) { double p = (t - first) / n; if (p > period * .999 && p < period * 1.001) period = p; else { steady = 1; first = t; n = 0; } }
-		if (steady > 60000 || gap > period * 1.5) { first = t; n = 0; steady = 61; }
+		steady = 91;
+		// A long baseline finds the frame time to about 1 ppm; it starts once `tc` has settled on the beat.
+		if (gap > period * 1.5 || n > 60000) n = 0;
+		if (n++ < 30) first = t;
+		else if (n % 64 == 0)
+		{
+			double p = (t - first) / (n - 30);
+			if (n > 600 && fabs(p / period - 1) > 2e-4) { steady = 0; n = 0; period = 0; continue; }    // not the speed we planned for: again
+			else if (n > 3600) { period = p; s.learned = p; }
+		}
 
 		int g = opt.lines | opt.flip << 9 | opt.sharp << 10 | opt.smooth << 11 | (opt.dx & 255) << 12 | (opt.dy & 255) << 20;
 		if (g != geometry) { turner->setup(h.w, h.h, opt.lines, opt.flip, opt.sharp); memset(s.fb, 0, FB_GAP + tate::FB_STRIDE * tate::FB_ROWS); }
@@ -245,63 +246,37 @@ static void *turn_thread(void *)
 		page ^= 1;
 		turner->draw(s.fb + page * FB_GAP);
 		show(page, h.h, g != geometry); geometry = g;
-		double end = now_us();
-		if (!s.active) { s.active = 1; s.want_fb = 1; }
+		const double end = now_us();
+		s.active = 1; s.want_fb = plans;
 
 		// keep the output's vsync `behind` us after the core's frame end
 		double phase = 0;
-		static int fixed = 0;
-		int f = opt.px ? opt.px << 12 | (opt.rows ? (int)opt.rows : plan.lines) : 0;
-		if (f) s.px = 0;
-		if (f != fixed) { fixed = f; set_timing(f ? f & 4095 : plan.lines, (f ? f >> 12 : (int)plan.pixels + 1) - H_FIXED, true); geometry = -1; }
-		if (!f && s.fb_on && s.vs_count > 2)
+		if (!s.fb_on || s.vs_count < 30 || s.shift) { seen = 0; rest = 0; }
+		else
 		{
 			recent[seen++ % 5] = wrap(s.vs_time - tc - opt.behind, period);
 			double o[5]; memcpy(o, recent, sizeof(o));
 			for (int i = 1; i < 5; i++) for (int k = i; k > 0 && o[k] < o[k - 1]; k--) { double x = o[k]; o[k] = o[k - 1]; o[k - 1] = x; }
-			double e = o[2];
-			if (!locked && e < 1000 && e > -1000) { locked = 1; slow = e; share = plan.pixels - (int)plan.pixels; }
-			if (locked && (e > 3000 || e < -3000)) locked = 0;
-			s.frame = period;
-			if (locked)
+			if (++rest > 10)
 			{
-				const double us = plan.lines / FPIX;     // one pixel on every line of a frame
-				slow += (e - slow) / 16;
-				double set = s.longer;
-				if (++locked < 700)                      // pull in
-				{
-					share = clip(share - slow / 1.8e6); set = clip(share - slow / 3000);
-				}
-				else if (locked == 700) { set = share; slow0 = slow; since = 0; back = 0; }
-				else if (++since >= 300 && (back ? slow * back <= 0 || fabs(slow) > 500 : fabs(slow) > 250))
-				{
-					// Then hold still: a line length that changes place shows as lines trembling there. The drift
-					// since the last change tells the share that fits; lean past it only until we are back.
-					double fits = clip(set - (slow - slow0) / (since * us));
-					if (back && fabs(slow) <= 250) { set = fits; back = 0; }
-					else { set = clip(fits - slow / (1500 * us)); back = slow > 0 ? 1 : -1; }
-					slow0 = slow; since = 0;
-				}
-				s.longer = set; s.px = (int)plan.pixels;
+				const double line = period / s.lines; phase = o[2];
+				if (fabs(phase) > 1500) { s.step = 40; s.shift = (int)((phase > 0 ? period - phase : -phase) / line + .5); fixes++; }
+				else if (fabs(phase) > 800) { s.step = 1; s.shift = (int)floor(-phase / line + .5); fixes++; }
 			}
-			else { s.longer = 0; s.px = plan.pixels > 804.5 ? 803 : 806; }   // drift round as fast as the monitor allows
-			phase = e;
 		}
 		pthread_mutex_lock(&st_mtx);
 		if (!st.frames || phase < st.phase_min) st.phase_min = phase;
 		if (!st.frames || phase > st.phase_max) st.phase_max = phase;
-		if (!st.frames || s.longer < st.longer_min) st.longer_min = s.longer;
-		if (!st.frames || s.longer > st.longer_max) st.longer_max = s.longer;
 		st.frames++; st.work += end - t; if (end - t > st.work_max) st.work_max = end - t;
 		if (end - t > opt.behind - 300) st.late++;
-		st.hz = 1e6 / period; st.lines = out_lines; st.hfp = out_hfp; st.w = h.w; st.h = h.h;
+		st.hz = 1e6 / period; st.lines = s.lines; st.fixes = fixes; st.w = h.w; st.h = h.h;
 		pthread_mutex_unlock(&st_mtx);
 	}
 	hide();
 	return NULL;
 }
 
-// ---- options: TATE_DIR/games.txt lines "<setname> key=value ...", and the same keys in CTL_FILE ----
+// ---- options: TATE_DIR/games.txt lines "<setname or core> key=value ...", and the same keys in CTL_FILE ----
 static void option(const char *w)
 {
 	double v; char k[16];
@@ -313,23 +288,25 @@ static void option(const char *w)
 	else if (!strcmp(k, "lines") && (v == 224 || v == 232 || v == 240)) opt.lines = (int)v;
 	else if (!strcmp(k, "x") && v >= -60 && v <= 60) opt.dx = (int)v;
 	else if (!strcmp(k, "y") && v >= -12 && v <= 12) opt.dy = (int)v;
-	else if (!strcmp(k, "px") && (v == 0 || (v >= 797 && v <= 812))) opt.px = (int)v;
-	else if (!strcmp(k, "rows") && (v == 0 || (v >= 250 && v <= 290))) opt.rows = (int)v;
 	else if (!strcmp(k, "behind") && v >= 1 && v <= 15) opt.behind = v * 1000;
 }
 static void options(char *line) { for (char *p, *w = strtok_r(line, " \t\r\n", &p); w; w = strtok_r(NULL, " \t\r\n", &p)) option(w); }
 
-void tate_init(void)
+static const char *rate_file() { static char p[128]; snprintf(p, sizeof(p), TATE_DIR "/%s.rate", s.name); return p; }
+
+void tate_init(const char *rbf)
 {
-	opt.on = 1; opt.flip = 0; opt.lines = 224; opt.sharp = 0; opt.smooth = 1; opt.dx = 0; opt.dy = 0; opt.px = 0; opt.rows = 0; opt.behind = 5000;
+	const char *core = strrchr(rbf, '/') ? strrchr(rbf, '/') + 1 : rbf;
+	opt.on = 1; opt.flip = 0; opt.lines = 224; opt.sharp = 0; opt.smooth = 1; opt.dx = 0; opt.dy = 0; opt.behind = 4000;
 	if (!is_arcade() || !arcade_is_vertical() || !video_is_direct()) { printf("tate: not a vertical game over direct video\n"); return; }
 	snprintf(s.name, sizeof(s.name), "%s", user_io_get_core_name(0));
 	if (FILE *f = fopen(TATE_DIR "/games.txt", "r"))
 	{
-		char l[256]; size_t n = strlen(s.name);
-		while (fgets(l, sizeof(l), f)) if (!strncasecmp(l, s.name, n) && (l[n] == ' ' || l[n] == '\t')) options(l + n);
+		char l[256], k[64]; int n;   // lines for the setname, or for cores whose file name starts so
+		while (fgets(l, sizeof(l), f)) if (sscanf(l, "%63s%n", k, &n) == 1 && (!strcasecmp(k, s.name) || !strncasecmp(k, core, strlen(k)))) options(l + n);
 		fclose(f);
 	}
+	if (!opt.on) { printf("tate: off for %s\n", s.name); return; }
 	int mem = open("/dev/mem", O_RDONLY | O_SYNC | O_CLOEXEC);
 	s.fbdev = open("/dev/fb0", O_RDWR | O_CLOEXEC);
 	struct fb_fix_screeninfo fix = {};
@@ -342,7 +319,8 @@ void tate_init(void)
 	if (!turner && posix_memalign((void **)&turner, 64, sizeof(tate::Turner))) return;
 	memset((void *)turner, 0, sizeof(*turner));
 	unlink(CTL_FILE);
-	s.quit = 0; s.px = 0;
+	s.quit = 0; s.lines = 0; s.shift = 0; s.learned = 0; s.known = 0;
+	if (FILE *f = fopen(rate_file(), "r")) { if (fscanf(f, "%lf", &s.known) != 1) s.known = 0; fclose(f); }
 	console(0);
 	if (pthread_create(&s.vsync, NULL, vsync_thread, NULL)) { console(1); return; }
 	if (pthread_create(&s.turn, NULL, turn_thread, NULL)) { s.quit = 1; pthread_join(s.vsync, NULL); console(1); return; }
@@ -353,7 +331,18 @@ void tate_init(void)
 void tate_poll(void)
 {
 	if (!s.running) return;
-	if (s.want_fb != s.fb_on) { s.vs_count = 0; video_tate_output(s.want_fb); set_vga_fb(s.want_fb); s.fb_on = (int)s.want_fb; }
+	if (s.want_fb != s.fb_on)
+	{
+		int w[8]; timing(w, 0);
+		video_tate_output(s.want_fb ? w : NULL, s.fpix);
+		set_vga_fb(s.want_fb);         // also starts the new pixel clock
+		s.vs_count = 0; s.fb_on = (int)s.want_fb;
+	}
+	if (s.learned && fabs(s.learned / (s.known ? s.known : 1) - 1) > 3e-6)
+	{
+		s.known = s.learned;           // next time the clock fits from the start
+		if (FILE *f = fopen(rate_file(), "w")) { fprintf(f, "%.5f\n", s.known); fclose(f); }
+	}
 	static double next; double t = now_us();
 	if (t < next) return;
 	next = t + 250000;
@@ -369,7 +358,7 @@ void tate_poll(void)
 	pthread_mutex_lock(&st_mtx); Stats c = st; st = Stats(); pthread_mutex_unlock(&st_mtx);
 	if (FILE *f = fopen(STAT_FILE, "a"))
 	{
-		if (c.frames) fprintf(f, "%s %dx%d %.3f Hz, out %d lines hfp %d, frames %u late %u missed %u, work %.2f max %.2f ms, phase %.2f..%.2f ms, longer %.2f..%.2f, fb %d\n", s.name, c.w, c.h, c.hz, c.lines, c.hfp, c.frames, c.late, c.missed, c.work / c.frames / 1000, c.work_max / 1000, c.phase_min / 1000, c.phase_max / 1000, c.longer_min, c.longer_max, (int)s.fb_on);
+		if (c.frames) fprintf(f, "%s %dx%d %.4f Hz, out %d lines, frames %u late %u missed %u, work %.2f max %.2f ms, phase %.2f..%.2f ms, fixes %d, fb %d\n", s.name, c.w, c.h, c.hz, c.lines, c.frames, c.late, c.missed, c.work / c.frames / 1000, c.work_max / 1000, c.phase_min / 1000, c.phase_max / 1000, c.fixes, (int)s.fb_on);
 		else fprintf(f, "%s idle, fb %d\n", s.name, (int)s.fb_on);
 		fclose(f);
 	}
@@ -380,7 +369,7 @@ void tate_stop(void)
 	if (!s.running) return;
 	s.running = 0; s.quit = 1;
 	pthread_join(s.turn, NULL); pthread_join(s.vsync, NULL);
-	if (s.fb_on) { video_tate_output(0); set_vga_fb(0); s.fb_on = 0; }
+	if (s.fb_on) { video_tate_output(NULL, 0); set_vga_fb(0); s.fb_on = 0; }
 	console(1);
 }
 

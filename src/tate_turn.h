@@ -119,22 +119,15 @@ struct Turner
 	}
 };
 
-// Output timing: lines per frame and pixels per line that bring the scaler to the game's frame period.
-struct Timing { int lines; double pixels; };
-// fpix: output pixel clock in MHz, frame_us: the game's frame period. Keeps the line rate inside what the
-// owner's monitor was seen to hold (15.627 to 15.676 kHz: 805.5 to 803 pixels at 12.587 MHz).
-static inline Timing plan_timing(double fpix, double frame_us)
+// Output timing for a core's frame time: 803 pixels per line, as many lines as bring the line rate nearest to
+// 15.65 kHz (this monitor was seen to hold 15.624 to 15.676), and the pixel clock that makes the rates equal.
+struct Timing { int lines; double fpix; };
+static inline Timing plan_timing(double frame_us)
 {
-	Timing best = { 0, 0 };
-	double clocks = fpix * frame_us;
-	for (int v = 240; v < 320; v++)
-	{
-		double p = clocks / v;
-		if (p < 802.5 || p > 807.0) continue;
-		double d = p - 804.3, e = best.pixels - 804.3;
-		if (!best.lines || d * d < e * e) best = { v, p };
-	}
-	return best;
+	Timing t = { (int)(frame_us * .01565 + .5), 0 };
+	if (t.lines < 250 || t.lines > 295) t.lines = 0;
+	t.fpix = t.lines * 803 / frame_us;
+	return t;
 }
 
 }
