@@ -19,7 +19,7 @@ Added delay: one frame plus 4 ms (`behind`) in theory; not measured.
 - On the SD card: `tate/MiSTer_tate`, `tate/games.txt`, `tate/install.sh`.
 - `sh /media/fat/tate/install.sh on 1943 dkong ddonpach` adds the games to `MiSTer.ini`; `... off` removes them all.
   `tate/MiSTer.ini.before` is the file as it was before the first install.
-- `tate/games.txt`: one line per game (MRA setname, or the start of the core's file name) with options:
+- `tate/games.txt`: one line per game (MRA setname, or `core:` and the start of the core's file name) with options:
   `on=0` leave it alone (for a core that turns its own picture),
   `flip=1` turn the other way, `lines=224|232|240` height, `sharp=1`, `smooth=0`, `x=`, `y=`, `behind=` (ms).
 - Live: the same options written to `/tmp/tate.ctl`. `on=0` shows the original sideways picture.
@@ -44,6 +44,8 @@ Never replace `MiSTer_tate` while a game is using it: the cabinet restarted once
 the turning against a plain reference. GPL-3.0, as Main.
 
 ## Cores that do not take part
+- Seen in the run over all vertical games (2027-01-01, `review/rest-verdicts.json`): Breakout (63.4 Hz), Shot Rider and
+  Traverse USA (50 Hz) are outside the range of 250 to 295 lines; Tac-Scan is 720 pixels wide; Complex X sends nothing.
 - Gyruss: the DB9 builds (2026-09-30, 2026-10-24) keep sending their own picture whatever Main asks. Sign: `phase` stuck at
   about -4.3 ms and `fixes` counting up in `/tmp/tate.stats`. The official core works, so the cab has
   `_Arcade/cores/Gyruss_20261029.rbf` beside the DB9 one; Main takes the latest date. A newer DB9 build would win again.

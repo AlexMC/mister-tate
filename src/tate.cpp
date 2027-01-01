@@ -276,7 +276,7 @@ static void *turn_thread(void *)
 	return NULL;
 }
 
-// ---- options: TATE_DIR/games.txt lines "<setname or core> key=value ...", and the same keys in CTL_FILE ----
+// ---- options: TATE_DIR/games.txt lines "<setname> key=value ..." or "core:<file name start> key=value ...", and the same keys in CTL_FILE ----
 static void option(const char *w)
 {
 	double v; char k[16];
@@ -302,8 +302,8 @@ void tate_init(const char *rbf)
 	snprintf(s.name, sizeof(s.name), "%s", user_io_get_core_name(0));
 	if (FILE *f = fopen(TATE_DIR "/games.txt", "r"))
 	{
-		char l[256], k[64]; int n;   // lines for the setname, or for cores whose file name starts so
-		while (fgets(l, sizeof(l), f)) if (sscanf(l, "%63s%n", k, &n) == 1 && (!strcasecmp(k, s.name) || !strncasecmp(k, core, strlen(k)))) options(l + n);
+		char l[256], k[64]; int n;   // lines for the setname, or core:<start of the core's file name>
+		while (fgets(l, sizeof(l), f)) if (sscanf(l, "%63s%n", k, &n) == 1 && (!strcasecmp(k, s.name) || (!strncmp(k, "core:", 5) && !strncasecmp(k + 5, core, strlen(k + 5))))) options(l + n);
 		fclose(f);
 	}
 	if (!opt.on) { printf("tate: off for %s\n", s.name); return; }

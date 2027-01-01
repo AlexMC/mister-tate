@@ -1,0 +1,1697 @@
+{
+"0": [
+"skysoldr",
+"Sky Soldiers (US).mra",
+"good, turned"
+],
+"1": [
+"arabian",
+"Arabian.mra",
+"good"
+],
+"2": [
+"arkanoid",
+"Arkanoid (US).mra",
+"good"
+],
+"3": [
+"arkanoid",
+"Arkanoid (Unl. Lives, slower) [hb].mra",
+"good"
+],
+"4": [
+"arkanoid",
+"Arkanoid (Unl. lives) [hb].mra",
+"good"
+],
+"5": [
+"arkanoid",
+"Arkanoid (W).mra",
+"good"
+],
+"6": [
+"gorf",
+"Gorf.mra",
+"good"
+],
+"7": [
+"apb",
+"APB - All Points Bulletin (rev 7).mra",
+"good"
+],
+"8": [
+"atetrisc",
+"Tetris (Cocktail, Set 1).mra",
+"good"
+],
+"9": [
+"bagman",
+"Bagman.mra",
+"good"
+],
+"10": [
+"botanic",
+"Botanic (English, Spanish, Set 1).mra",
+"good"
+],
+"11": [
+"pickin",
+"Pickin'.mra",
+"good"
+],
+"12": [
+"sbagman",
+"Super Bagman.mra",
+"good"
+],
+"13": [
+"combh",
+"Combat Hawk.mra",
+"good"
+],
+"14": [
+"blueprnt",
+"Blue Print (Midway).mra",
+"good"
+],
+"15": [
+"grasspin",
+"Grasspin (Jaleco).mra",
+"good, turned"
+],
+"16": [
+"saturnzi",
+"Saturn (Zilec).mra",
+"good"
+],
+"17": [
+"bombjack",
+"Bomb Jack.mra",
+"good"
+],
+"18": [
+"breakout",
+"Breakout (TTL).mra",
+"off: 63.4 Hz, too fast"
+],
+"19": [
+"twinbeeb",
+"TwinBee (Bubble System).mra",
+"good, turned"
+],
+"20": [
+"twinbee",
+"TwinBee.mra",
+"good, turned"
+],
+"21": [
+"btime",
+"Burger Time (Set 1).mra",
+"good"
+],
+"22": [
+"brubber",
+"Burnin' Rubber.mra",
+"good"
+],
+"23": [
+"agallet",
+"Air Gallet (Europe).mra",
+"good"
+],
+"24": [
+"hotdogst",
+"Hotdog Storm (Korea).mra",
+"good"
+],
+"25": [
+"mazinger",
+"Mazinger Z (World).mra",
+"good"
+],
+"26": [
+"centiped3",
+"Centipede (Rev 3).mra",
+"good"
+],
+"27": [
+"exctscc2",
+"Exciting Soccer II.mra",
+"good"
+],
+"28": [
+"exctsccr",
+"Exciting Soccer.mra",
+"good"
+],
+"29": [
+"talbot",
+"Talbot.mra",
+"good"
+],
+"30": [
+"congo",
+"Congo Bongo.mra",
+"good"
+],
+"31": [
+"tiptop",
+"Tip Top (3 board stack).mra",
+"good"
+],
+"32": [
+"cosmica",
+"Cosmic Alien.mra",
+"good"
+],
+"33": [
+"devzone",
+"Devil Zone.mra",
+"good"
+],
+"34": [
+"magspot",
+"Magical Spot.mra",
+"good"
+],
+"35": [
+"nomnlnd",
+"No Mans Land.mra",
+"good"
+],
+"36": [
+"panic",
+"Space Panic.mra",
+"good"
+],
+"37": [
+"cosmicg",
+"Cosmic Guerilla.mra",
+"good"
+],
+"38": [
+"crbaloon",
+"Crazy Balloon.mra",
+"good"
+],
+"39": [
+"bigkong",
+"Big Kong.mra",
+"good"
+],
+"40": [
+"ckong",
+"Crazy Kong (Kyoei).mra",
+"good"
+],
+"41": [
+"ckongpt2",
+"Crazy Kong Part II (Set 1).mra",
+"good"
+],
+"42": [
+"ckongpt2b",
+"Crazy Kong Part II (alternative levels).mra",
+"good"
+],
+"43": [
+"dblewingb",
+"Double Wings (Asia).mra",
+"good"
+],
+"44": [
+"cadanglr",
+"Angler Dangler (DECO).mra",
+"good"
+],
+"45": [
+"castfant",
+"Astro Fantasia (DECO).mra",
+"good"
+],
+"46": [
+"cbdash",
+"Boulder Dash (DECO).mra",
+"good"
+],
+"47": [
+"cbtime",
+"Burger Time (DECO).mra",
+"good"
+],
+"48": [
+"cburnrub",
+"Burnin Rubber (DECO).mra",
+"good"
+],
+"49": [
+"cgraplop",
+"Cluster Buster (DECO).mra",
+"good"
+],
+"50": [
+"decodark",
+"DECO Darksoft Multigame (DECO).mra",
+"good"
+],
+"51": [
+"ctsttape",
+"DECO Test Tape (DECO).mra",
+"good"
+],
+"52": [
+"decomult",
+"DECO Widel Multigame (DECO).mra",
+"good"
+],
+"53": [
+"cdsteljn",
+"DS Telejan (DECO).mra",
+"good"
+],
+"54": [
+"cexplore",
+"Explorer (DECO).mra",
+"good"
+],
+"55": [
+"cfghtice",
+"Fighting Ice Hockey (DECO).mra",
+"good"
+],
+"56": [
+"cfboy0a1",
+"Flash Boy (DECO).mra",
+"good"
+],
+"57": [
+"cflyball",
+"Flying Ball (DECO).mra",
+"good"
+],
+"58": [
+"chwy",
+"Highway Chase (DECO).mra",
+"good"
+],
+"59": [
+"clocknch",
+"Lock'n'Chase (DECO).mra",
+"good"
+],
+"60": [
+"cluckypo",
+"Lucky Poker (DECO).mra",
+"good"
+],
+"61": [
+"cmanhat",
+"Manhattan (Japan) (DECO).mra",
+"good"
+],
+"62": [
+"cmissnx",
+"Mission-X (DECO).mra",
+"good"
+],
+"63": [
+"cnebula",
+"Nebula (DECO).mra",
+"good"
+],
+"64": [
+"cnightst",
+"Night Star (DECO).mra",
+"good"
+],
+"65": [
+"cocean6b",
+"Ocean To Ocean (DECO).mra",
+"good"
+],
+"66": [
+"coozumou",
+"Oozumou - Grand Sumo (DECO).mra",
+"good"
+],
+"67": [
+"cppicf",
+"Peter Pepper's Ice Cream Factory (DECO).mra",
+"good"
+],
+"68": [
+"cprobowl",
+"Pro Bowling (DECO).mra",
+"good"
+],
+"69": [
+"cpsoccer",
+"Pro Soccer (DECO).mra",
+"good"
+],
+"70": [
+"cptennis",
+"Pro Tennis (DECO).mra",
+"good"
+],
+"71": [
+"clapapa2",
+"Rootin' Tootin' (DECO).mra",
+"good"
+],
+"72": [
+"cscrtry",
+"Scrum Try (DECO).mra",
+"good"
+],
+"73": [
+"cskater",
+"Skater (DECO).mra",
+"good"
+],
+"74": [
+"csuperas",
+"Super Astro Fighter (DECO).mra",
+"good"
+],
+"75": [
+"csdtenis",
+"Super Doubles Tennis (DECO).mra",
+"good"
+],
+"76": [
+"csweetht",
+"Sweet Heart (DECO).mra",
+"good"
+],
+"77": [
+"cterrani",
+"Terranean (DECO).mra",
+"good"
+],
+"78": [
+"ctower",
+"The Tower (DECO).mra",
+"good"
+],
+"79": [
+"ctornado",
+"Tornado (DECO).mra",
+"good"
+],
+"80": [
+"cprogolf",
+"Tournament Pro Golf (DECO).mra",
+"good"
+],
+"81": [
+"ctisland",
+"Treasure Island (DECO).mra",
+"good"
+],
+"82": [
+"czeroize",
+"Zeroize (DECO).mra",
+"good"
+],
+"83": [
+"colony7",
+"Colony 7 (Set 1).mra",
+"good"
+],
+"84": [
+"digdug",
+"Dig Dug (Rev 2).mra",
+"good"
+],
+"85": [
+"radarscp",
+"Radar Scope (rev. D).mra",
+"good"
+],
+"86": [
+"dkong3",
+"Donkey Kong 3 (US).mra",
+"good"
+],
+"87": [
+"dkongjr",
+"Donkey Kong Junior (US, Set F-2).mra",
+"good"
+],
+"88": [
+"digdug2",
+"Dig Dug II (New Ver).mra",
+"good"
+],
+"89": [
+"grobda",
+"Grobda (W, New Ver.).mra",
+"good"
+],
+"90": [
+"mappy",
+"Mappy (US).mra",
+"good"
+],
+"91": [
+"motos",
+"Motos.mra",
+"good"
+],
+"92": [
+"pacnpal",
+"Pac & Pal.mra",
+"good"
+],
+"93": [
+"pacnchmp",
+"Pac-Man & Chomp Chomp.mra",
+"good"
+],
+"94": [
+"todruaga",
+"The Tower of Druaga.mra",
+"good"
+],
+"95": [
+"exeriont",
+"Exerion (Taito).mra",
+"on, doubtful: the title screen turns upside down in between"
+],
+"96": [
+"finalizr",
+"Finalizer - Super Transformation (Set 1).mra",
+"good"
+],
+"97": [
+"finalizrb",
+"Finalizer - Super Transformation (Set 2) [bl].mra",
+"good"
+],
+"98": [
+"finalizra",
+"Finalizer - Super Transformation (Set 2).mra",
+"good"
+],
+"99": [
+"freeze",
+"Freeze.mra",
+"good, turned"
+],
+"100": [
+"jack",
+"Jack the Giantkiller (set 1).mra",
+"good, turned"
+],
+"101": [
+"sucasino",
+"Super Casino.mra",
+"good, turned"
+],
+"102": [
+"tripool",
+"Tri-Pool (Casino Tech).mra",
+"good, turned"
+],
+"103": [
+"zzyzzyxx",
+"Zzyzzyxx (set 1).mra",
+"good, turned"
+],
+"104": [
+"hishouza",
+"Hishou Zame (Japan).mra",
+"good, turned"
+],
+"105": [
+"azurian",
+"Azurian Attack.mra",
+"good"
+],
+"106": [
+"blkhole",
+"Black Hole.mra",
+"good"
+],
+"107": [
+"catacomb",
+"Catacomb.mra",
+"good"
+],
+"108": [
+"cleansweept",
+"Clean Sweep.mra",
+"good"
+],
+"109": [
+"devilfsg",
+"Devil Fish (Galaxian Hardware).mra",
+"good, turned"
+],
+"110": [
+"galaxian",
+"Galaxian (Namco, Set 1).mra",
+"good"
+],
+"111": [
+"kingball",
+"King and Balloon (US).mra",
+"good"
+],
+"112": [
+"luctoday",
+"Lucky Today.mra",
+"good"
+],
+"113": [
+"mooncrgx",
+"Moon Cresta (Galaxian Hardware) [bl].mra",
+"good"
+],
+"114": [
+"moonqsr",
+"Moon Quasar.mra",
+"good"
+],
+"115": [
+"mrdonight",
+"Mr. Do Nightmare.mra",
+"good"
+],
+"116": [
+"omegab",
+"Omega [bl].mra",
+"good"
+],
+"117": [
+"orbitron",
+"Orbitron.mra",
+"good"
+],
+"118": [
+"pisces",
+"Pisces.mra",
+"good"
+],
+"119": [
+"porter",
+"Port Man (bootleg on Moon Cresta hardware).mra",
+"good"
+],
+"120": [
+"uniwars",
+"UniWar S.mra",
+"good"
+],
+"121": [
+"victorycb",
+"Victory.mra",
+"good"
+],
+"122": [
+"warofbug",
+"War of the Bugs.mra",
+"good"
+],
+"123": [
+"galivan",
+"Cosmo Police Galivan (12-26-1985).mra",
+"good"
+],
+"124": [
+"dangar",
+"Ufo Robo Dangar (4-07-1987).mra",
+"good"
+],
+"125": [
+"gaplus",
+"Galaga 3 - Gaplus (GP2 Rev B).mra",
+"good"
+],
+"126": [
+"gulfwar2",
+"Gulf War II (set 1).mra",
+"good"
+],
+"127": [
+"ddp2",
+"DoDonPachi II - Bee Storm (World, ver. 102).mra",
+"good"
+],
+"128": [
+"ddp3",
+"DoDonPachi III (World, 2002.05.15 Master Ver).mra",
+"good"
+],
+"129": [
+"espgal",
+"Espgaluda (2003.10.15 Master Ver).mra",
+"good"
+],
+"130": [
+"ket",
+"Ketsui - Kizuna Jigoku Tachi (2003.01.01. Master Ver.).mra",
+"good"
+],
+"131": [
+"victroad",
+"Victory Road.mra",
+"good"
+],
+"132": [
+"airass",
+"Air Assault (World).mra",
+"good"
+],
+"133": [
+"youjyudn",
+"Youjyuden (JP).mra",
+"good"
+],
+"134": [
+"imgfight",
+"Image Fight (World).mra",
+"good"
+],
+"135": [
+"jackalbl",
+"Jackal (W) [bl].mra",
+"good"
+],
+"136": [
+"jackal",
+"Jackal (W).mra",
+"good"
+],
+"137": [
+"jackalr",
+"Jackal (W, Rotary).mra",
+"good"
+],
+"138": [
+"jackalj",
+"Tokushu Butai Jackal (JP).mra",
+"good"
+],
+"139": [
+"topgunbl",
+"Top Gunner (US) [bl].mra",
+"good"
+],
+"140": [
+"topgunr",
+"Top Gunner (US).mra",
+"good"
+],
+"141": [
+"joust2",
+"Joust 2 - Survival of the Fittest (revision 2).mra",
+"good"
+],
+"142": [
+"vulgus",
+"Vulgus (set 1).mra",
+"good"
+],
+"143": [
+"1943kai",
+"1943 Kai Midway Kaisen (Japan).mra",
+"good"
+],
+"144": [
+"1943mii",
+"1943 The Battle of Midway Mark II (US).mra",
+"good"
+],
+"145": [
+"ajax",
+"Ajax.mra",
+"good"
+],
+"146": [
+"tokio",
+"Tokio - Scramble Formation (newer).mra",
+"good"
+],
+"147": [
+"calibr50",
+"Caliber 50 (Ver. 1.01).mra",
+"off: beta core without its key, shows credits only"
+],
+"148": [
+"circusc",
+"Circus Charlie (level select, set 1).mra",
+"good"
+],
+"149": [
+"vaportra",
+"Vapor Trail - Hyper Offence Formation (World revision 1).mra",
+"never starts: its core jtcninja is not on the cab"
+],
+"150": [
+"commando",
+"Commando (World).mra",
+"good"
+],
+"151": [
+"fastlane",
+"Fast Lane.mra",
+"good"
+],
+"152": [
+"bronx",
+"Bronx (bootleg of Cycle Shooting).mra",
+"good"
+],
+"153": [
+"rumba",
+"Rumba Lumber (rev 1).mra",
+"good, turned"
+],
+"154": [
+"galpanic",
+"Gals Panic (unprotected, ver. 2.0).mra",
+"off: beta core without its key, shows credits only"
+],
+"155": [
+"gunsmoke",
+"Gun.Smoke (World, 1985-11-15).mra",
+"good, turned"
+],
+"156": [
+"kchamp",
+"Karate Champ (US).mra",
+"good, turned"
+],
+"157": [
+"kchampvs",
+"Karate Champ Player Vs Player (US, set 1).mra",
+"off: black even after 70 s"
+],
+"158": [
+"kicker",
+"Kicker.mra",
+"good"
+],
+"159": [
+"arknoid2",
+"Arkanoid - Revenge of DOH (World).mra",
+"good"
+],
+"160": [
+"kageki",
+"Kageki (World).mra",
+"good"
+],
+"161": [
+"tricktrp",
+"Trick Trap (World).mra",
+"good"
+],
+"162": [
+"mikie",
+"Mikie.mra",
+"good"
+],
+"163": [
+"lgtnfght",
+"Lightning Fighters (World).mra",
+"good"
+],
+"164": [
+"roadf",
+"Road Fighter (set 1).mra",
+"good"
+],
+"165": [
+"rocnrope",
+"Roc'n Rope.mra",
+"good"
+],
+"166": [
+"aceattaca",
+"Ace Attacker (Japan, S16A) [FD1094 317-0060].mra",
+"good"
+],
+"167": [
+"afighter",
+"Action Fighter (World, S16A) [FD1089A 317-0018].mra",
+"good"
+],
+"168": [
+"mjleague",
+"Major League (World, S16A) [No Protection].mra",
+"good"
+],
+"169": [
+"passsht",
+"Passing Shot (World, 2 Players) (FD1094 317-0080).mra",
+"good"
+],
+"170": [
+"timescan",
+"Time Scanner (set 2, System 16B).mra",
+"good"
+],
+"171": [
+"wrestwar",
+"Wrestle War (set 3, World) (8751 317-0103).mra",
+"good"
+],
+"172": [
+"sbasketb",
+"Super Basketball (version I, encrypted).mra",
+"good"
+],
+"173": [
+"blastoff",
+"Blast Off (Japan).mra",
+"good"
+],
+"174": [
+"quester",
+"Quester (Japan).mra",
+"good"
+],
+"175": [
+"rompers",
+"Rompers (Japan, new version (Rev B)).mra",
+"good"
+],
+"176": [
+"volfied",
+"Volfied (World, rev 1).mra",
+"good"
+],
+"177": [
+"junofrst",
+"Juno First.mra",
+"good"
+],
+"178": [
+"fnkyfish",
+"Funky Fish.mra",
+"good"
+],
+"179": [
+"kangaroo",
+"Kangaroo.mra",
+"good"
+],
+"180": [
+"kikikai",
+"KiKi KaiKai (Japan).mra",
+"good"
+],
+"181": [
+"shippumd",
+"Shippu Mahou Daisakusen (Japan).mra",
+"good"
+],
+"182": [
+"gyrodine",
+"Gyrodine.mra",
+"good"
+],
+"183": [
+"repulse",
+"Repulse.mra",
+"good"
+],
+"184": [
+"srdmissn",
+"SRD Mission.mra",
+"good"
+],
+"185": [
+"dorodon",
+"Dorodon (Set 1).mra",
+"good"
+],
+"186": [
+"ladybug",
+"Lady Bug.mra",
+"good"
+],
+"187": [
+"maniach",
+"Mania Challenge (Set 1).mra",
+"good"
+],
+"188": [
+"matmania",
+"Mat Mania.mra",
+"good"
+],
+"189": [
+"kick",
+"Kick.mra",
+"good"
+],
+"190": [
+"solarfox",
+"Solar Fox.mra",
+"good"
+],
+"191": [
+"shollow",
+"Satan's Hollow (Set 1).mra",
+"good"
+],
+"192": [
+"tron",
+"Tron.mra",
+"good"
+],
+"193": [
+"spyhunt",
+"Spy Hunter.mra",
+"good"
+],
+"194": [
+"turbotag",
+"Turbo Tag (Prototype).mra",
+"good"
+],
+"195": [
+"mrdo",
+"Mr. Do!.mra",
+"good"
+],
+"196": [
+"mrjong",
+"Mr. Jong.mra",
+"good"
+],
+"197": [
+"naughtyb",
+"Naughty Boy (Jaleco).mra",
+"good"
+],
+"198": [
+"popflamn",
+"Pop Flamer (Bootleg conversion).mra",
+"good"
+],
+"199": [
+"paddlema",
+"Paddle Mania.mra",
+"good"
+],
+"200": [
+"nitrobal",
+"Nitro Ball (World, Set 1).mra",
+"good"
+],
+"201": [
+"alibaba",
+"Ali Baba and 40 Thieves.mra",
+"good"
+],
+"202": [
+"birdiy",
+"Birdiy.mra",
+"good"
+],
+"203": [
+"crush2",
+"Crush Roller (Set 2).mra",
+"good"
+],
+"204": [
+"dremshpr",
+"Dream Shopper.mra",
+"good"
+],
+"205": [
+"eeekkp",
+"Eeek! (Pac-Man Conversion).mra",
+"good"
+],
+"206": [
+"eggor",
+"Eggor.mra",
+"good"
+],
+"207": [
+"eyes",
+"Eyes (US, Set 1).mra",
+"good"
+],
+"208": [
+"jrpacmanf",
+"Jr. Pac-Man (Speedup Hack).mra",
+"good"
+],
+"209": [
+"jrpacman",
+"Jr. Pac-Man.mra",
+"good"
+],
+"210": [
+"jumpshot",
+"Jump Shot.mra",
+"good"
+],
+"211": [
+"lizwiz",
+"Lizard Wizard.mra",
+"good"
+],
+"212": [
+"mrtnt",
+"Mr. TNT.mra",
+"good"
+],
+"213": [
+"numcrash",
+"Number Crash.mra",
+"good"
+],
+"214": [
+"sprglbpg",
+"Super Glob (Pac-Man, German) [bl].mra",
+"good"
+],
+"215": [
+"vanvan",
+"Van-Van Car.mra",
+"good"
+],
+"216": [
+"woodpeck",
+"Woodpecker (Set 1).mra",
+"good"
+],
+"217": [
+"pengo",
+"Pengo (Set 1, Rev C).mra",
+"good"
+],
+"218": [
+"perfrman",
+"Performan (Japan).mra",
+"good"
+],
+"219": [
+"phoenix",
+"Phoenix (Amstar, Set 1).mra",
+"good"
+],
+"220": [
+"pleiads",
+"Pleiads (Tehkan).mra",
+"good"
+],
+"221": [
+"pooyan",
+"Pooyan.mra",
+"good"
+],
+"222": [
+"gunbird",
+"Gunbird (World).mra",
+"good"
+],
+"223": [
+"samuraia",
+"Samurai Aces (World).mra",
+"good"
+],
+"224": [
+"s1945",
+"Strikers 1945 (World).mra",
+"good"
+],
+"225": [
+"dragnblz",
+"Dragon Blaze.mra",
+"good"
+],
+"226": [
+"gnbarich",
+"Gunbarich.mra",
+"good"
+],
+"227": [
+"gunbird2",
+"Gunbird 2 (set 1).mra",
+"good"
+],
+"228": [
+"sbomber",
+"Space Bomber (ver. B).mra",
+"good"
+],
+"229": [
+"s1945ii",
+"Strikers 1945 II.mra",
+"good"
+],
+"230": [
+"s1945iii",
+"Strikers 1945 III.mra",
+"good"
+],
+"231": [
+"psychic5",
+"Psychic 5 (World).mra",
+"good"
+],
+"232": [
+"sqbert",
+"Faster, Harder, More Challenging Q`Bert (prototype).mra",
+"good"
+],
+"233": [
+"mplanets",
+"Mad Planets.mra",
+"good"
+],
+"234": [
+"qbertqub",
+"QBert Qubes.mra",
+"good"
+],
+"235": [
+"complexx",
+"Complex X.mra",
+"off: the core sends no picture at all"
+],
+"236": [
+"qix2",
+"Qix II (Tournament).mra",
+"good"
+],
+"237": [
+"qix",
+"Qix.mra",
+"good"
+],
+"238": [
+"slither",
+"Slither.mra",
+"good"
+],
+"239": [
+"sdungeon",
+"Space Dungeon.mra",
+"good"
+],
+"240": [
+"elecyoyo",
+"The Electric Yo-Yo.mra",
+"good"
+],
+"241": [
+"raidendx",
+"Raiden DX (UK).mra",
+"good"
+],
+"242": [
+"raiden2",
+"Raiden II (US, set 1).mra",
+"good"
+],
+"243": [
+"ringking",
+"Ring King (US set 1).mra",
+"off: black even after 70 s"
+],
+"244": [
+"playball",
+"Playball (Prototype).mra",
+"good"
+],
+"245": [
+"sinistar",
+"Sinistar.mra",
+"good"
+],
+"246": [
+"scotrsht",
+"Scooter Shooter.mra",
+"good"
+],
+"247": [
+"amidars",
+"Amidar (Scramble).mra",
+"good"
+],
+"248": [
+"anteater",
+"Anteater.mra",
+"good"
+],
+"249": [
+"armorcar",
+"Armored Car.mra",
+"good"
+],
+"250": [
+"atlantis2",
+"Battle of Atlantis.mra",
+"good"
+],
+"251": [
+"calipso",
+"Calipso.mra",
+"good"
+],
+"252": [
+"scramble",
+"Cavelon.mra",
+"good"
+],
+"253": [
+"losttomb",
+"Lost Tomb.mra",
+"good"
+],
+"254": [
+"mars",
+"Mars.mra",
+"good"
+],
+"255": [
+"mimonscr",
+"Mighty Monkey (Scramble Hardware) [bl].mra",
+"good"
+],
+"256": [
+"minefld",
+"Minefield.mra",
+"good"
+],
+"257": [
+"moonwar",
+"Moon War.mra",
+"good"
+],
+"258": [
+"rescue",
+"Rescue.mra",
+"good"
+],
+"259": [
+"scramble",
+"Scramble (Stern, Set 1).mra",
+"good"
+],
+"260": [
+"spdcoin",
+"Speed Coin.mra",
+"good"
+],
+"261": [
+"scobra",
+"Super Cobra.mra",
+"good"
+],
+"262": [
+"tazmania",
+"Tazz-Mania (Set 1).mra",
+"good"
+],
+"263": [
+"theend",
+"The End.mra",
+"good"
+],
+"264": [
+"turtles",
+"Turtles.mra",
+"good"
+],
+"265": [
+"tacscan",
+"Tac-Scan.mra",
+"off: 720 wide vector picture, not supported"
+],
+"266": [
+"blockgal",
+"Block Gal.mra",
+"good"
+],
+"267": [
+"mrviking",
+"Mister Viking (315-5041).mra",
+"good"
+],
+"268": [
+"raflesia",
+"Rafflesia (315-5162).mra",
+"good"
+],
+"269": [
+"regulus",
+"Regulus (315-5033, Rev A).mra",
+"good"
+],
+"270": [
+"upndown",
+"Up'n Down.mra",
+"good"
+],
+"271": [
+"wmatch",
+"Water Match (315-5064).mra",
+"good"
+],
+"272": [
+"turbo",
+"Turbo (program 1513-1515).mra",
+"good"
+],
+"273": [
+"carnival",
+"Carnival.mra",
+"good"
+],
+"274": [
+"pulsar",
+"Pulsar.mra",
+"good"
+],
+"275": [
+"skysmash",
+"Sky Smasher.mra",
+"good"
+],
+"276": [
+"alcon",
+"Alcon Bootleg.mra",
+"good"
+],
+"277": [
+"tigerhb1",
+"Tiger Heli Bootleg.mra",
+"good"
+],
+"278": [
+"megrescu",
+"Megumi Rescue (Japan).mra",
+"good"
+],
+"279": [
+"ridleofp",
+"Riddle of Pythagoras (Japan).mra",
+"good"
+],
+"280": [
+"fantasyu",
+"Fantasy.mra",
+"good"
+],
+"281": [
+"nibbler",
+"Nibbler.mra",
+"good"
+],
+"282": [
+"pballoon",
+"Pioneer Balloon.mra",
+"good"
+],
+"283": [
+"sasuke",
+"Sasuke Vs. Commander.mra",
+"good"
+],
+"284": [
+"satansat",
+"Satan Of Saturn.mra",
+"good"
+],
+"285": [
+"vanguard",
+"Vanguard.mra",
+"good"
+],
+"286": [
+"aso",
+"ASO.mra",
+"good"
+],
+"287": [
+"SpaceDemon",
+"Space Demon.mra",
+"good"
+],
+"288": [
+"spacefb",
+"Space Firebird.mra",
+"good"
+],
+"289": [
+"ballbomb",
+"Balloon Bomber.mra",
+"good"
+],
+"290": [
+"cosmo",
+"Cosmo.mra",
+"good"
+],
+"291": [
+"galxwars",
+"Galaxy Wars (Universal, Set 1).mra",
+"good"
+],
+"292": [
+"lagunar",
+"Laguna Racer.mra",
+"good"
+],
+"293": [
+"lrescue",
+"Lunar Rescue.mra",
+"good"
+],
+"294": [
+"lupin3a",
+"Lupin III (Set 2).mra",
+"good"
+],
+"295": [
+"polaris",
+"Polaris.mra",
+"good"
+],
+"296": [
+"shuffle",
+"Shuffleboard.mra",
+"good"
+],
+"297": [
+"schaser",
+"Space Chaser.mra",
+"good"
+],
+"298": [
+"invadpt2",
+"Space Invaders Part II (Taito, Bigger ROMs).mra",
+"good"
+],
+"299": [
+"vortex",
+"Vortex.mra",
+"good"
+],
+"300": [
+"mahoudai",
+"Mahou Daisakusen (Japan).mra",
+"good"
+],
+"301": [
+"baluba",
+"Baluba-louk no Densetsu (Japan).mra",
+"good"
+],
+"302": [
+"starforc",
+"Star Force.mra",
+"good"
+],
+"303": [
+"sbrkout",
+"Super Breakout (Rev 04).mra",
+"good"
+],
+"304": [
+"asuka",
+"Asuka & Asuka (World).mra",
+"good"
+],
+"305": [
+"galmedes",
+"Galmedes (Japan).mra",
+"good"
+],
+"306": [
+"mofflott",
+"Maze of Flott (Japan).mra",
+"good"
+],
+"307": [
+"earthjkr",
+"U.N. Defense Force - Earth Joker (US-Japan, set 1).mra",
+"good"
+],
+"308": [
+"ssi",
+"Super Space Invaders '91 (World, revised code, Rev 1).mra",
+"good"
+],
+"309": [
+"adcanoe",
+"Adventure Canoe.mra",
+"good"
+],
+"310": [
+"alpine",
+"Alpine Ski.mra",
+"good"
+],
+"311": [
+"bioatack",
+"Bio Attack.mra",
+"good"
+],
+"312": [
+"frontlin",
+"Front Line.mra",
+"good"
+],
+"313": [
+"hwrace",
+"High Way Race.mra",
+"good"
+],
+"314": [
+"spacecr",
+"Space Cruiser.mra",
+"good"
+],
+"315": [
+"waterski",
+"Water Ski.mra",
+"good"
+],
+"316": [
+"wwestern",
+"Wild Western.mra",
+"good"
+],
+"317": [
+"tankbatt",
+"Tank Battalion.mra",
+"good"
+],
+"318": [
+"timeplt",
+"Time Pilot.mra",
+"good"
+],
+"319": [
+"tp84",
+"Time Pilot '84 (Set 1).mra",
+"good"
+],
+"320": [
+"tp84a",
+"Time Pilot '84 (Set 2).mra",
+"good"
+],
+"321": [
+"tp84b",
+"Time Pilot '84 (Set 3).mra",
+"good"
+],
+"322": [
+"tnk3",
+"TNKIII.mra",
+"good"
+],
+"323": [
+"toobin",
+"Toobin.mra",
+"good"
+],
+"324": [
+"shtrider",
+"Shot Rider (B-Board 89624B-1).mra",
+"off: 50 Hz, too slow"
+],
+"325": [
+"travrusa",
+"Traverse USA- Zippy Race (US).mra",
+"off: 50 Hz, too slow"
+],
+"326": [
+"truxton2",
+"Truxton II - Tatsujin Oh.mra",
+"good, turned"
+],
+"327": [
+"tutankhm",
+"Tutankham.mra",
+"good"
+],
+"328": [
+"omegaf",
+"Omega Fighter.mra",
+"good"
+],
+"329": [
+"vaportra",
+"Vapor Trail - Hyper Offence Formation (World, Rev. 1).mra",
+"good"
+],
+"330": [
+"dogfight",
+"Dog Fight.mra",
+"good"
+],
+"331": [
+"moguchan",
+"Mogu Chan.mra",
+"good"
+],
+"332": [
+"pprobe",
+"Planet Probe.mra",
+"good, turned"
+],
+"333": [
+"percuss",
+"The Percussor.mra",
+"good"
+],
+"334": [
+"vastar",
+"Vastar.mra",
+"good"
+],
+"335": [
+"zodiack",
+"Zodiack.mra",
+"good"
+],
+"336": [
+"xevious",
+"Xevious.mra",
+"good"
+],
+"337": [
+"futspy",
+"Future Spy (315-5061).mra",
+"good"
+],
+"338": [
+"zigzagb",
+"Zig Zag (Dig Dug Conversion) [bl].mra",
+"good"
+]
+}
