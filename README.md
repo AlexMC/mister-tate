@@ -29,8 +29,9 @@ Never replace `MiSTer_tate` while a game is using it: the cabinet restarted once
 
 ## Things that were not obvious
 
-- The HDMI chip must repeat pixels at 12.587 MHz. Main sets that only for the menu (`hdmi_config_set_mode`);
-  without it the picture has no sync on a direct-video DAC.
+- The HDMI chip must send every pixel twice at 12.6 MHz. Main leaves that to the chip for the menu and off for games;
+  without it the picture is completely out of sync. Left to itself the chip sometimes does not do it (Out Zone, 284
+  lines), so it is ordered to (register 0x3B = 0x4A; 0x3D then reads 0x40 or more).
 - Following the game by changing the line length does not work: whole frames now and then make the picture shake,
   part of every frame leaves a visible step where the length changes. So every line has the same length.
 - The threads run on CPU 1, with Main. On CPU 0 USB interrupts hold them up for 5 to 40 ms at times.

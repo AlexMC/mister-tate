@@ -184,7 +184,7 @@ index ff84a3f..bc476d5 100644
  
  static int joyswap = 0;
 diff --git a/video.cpp b/video.cpp
-index 2366a3b..3a978e0 100644
+index 2366a3b..8d0b0f5 100644
 --- a/video.cpp
 +++ b/video.cpp
 @@ -21,6 +21,7 @@
@@ -207,21 +207,22 @@ index 2366a3b..3a978e0 100644
  	last_vic_mode = 0xff;
  }
  
-+static int tate_output = 0; // our 12.587 MHz picture is on: the HDMI chip must repeat pixels, as for the menu
++static int tate_output = 0; // our 12.6 MHz picture is on: too slow for HDMI unless the chip repeats pixels
 +
  static void hdmi_config_set_mode(vmode_custom_t *vm)
  {
  	PROFILE_FUNCTION();
-@@ -1730,7 +1734,7 @@ static void hdmi_config_set_mode(vmode_custom_t *vm)
+@@ -1730,7 +1734,8 @@ static void hdmi_config_set_mode(vmode_custom_t *vm)
  	const uint8_t vic_mode = (uint8_t)vm->param.vic;
  	uint8_t pr_flags;
  
 -	if (video_is_direct() && is_menu()) pr_flags = 0; // automatic pixel repetition
-+	if (video_is_direct() && (is_menu() || tate_output)) pr_flags = 0; // automatic pixel repetition
++	if (tate_output) pr_flags = 0b01001010; // send every pixel twice; left to itself the chip does not always do it, e.g. at 284 lines
++	else if (video_is_direct() && is_menu()) pr_flags = 0; // automatic pixel repetition
  	else if (vm->param.pr != 0) pr_flags = 0b01001000; // manual pixel repetition with 2x clock
  	else pr_flags = 0b01000000; // manual pixel repetition
  
-@@ -1761,6 +1765,29 @@ static void hdmi_config_set_mode(vmode_custom_t *vm)
+@@ -1761,6 +1766,29 @@ static void hdmi_config_set_mode(vmode_custom_t *vm)
  	last_vic_mode = vic_mode;
  }
  
