@@ -10,7 +10,7 @@ R=os.path.expanduser('~/Projects/mister-tate'); RES=R+'/review/favourites-done.j
 BASE=['1943','1942','dkong','ddonpach','outzone','galagamw','mspacman','raiden','truxton']   # approved before the round
 res=json.load(open(RES)) if os.path.exists(RES) else {}
 todo=json.load(open(R+'/review/favourites.json'))
-flips={m[1]:int(m[2]) for m in re.finditer(r'^(\S+) flip=([01])',open(R+'/tools/games.txt').read(),re.M)}
+flips={m[1]:int(m[2]) for m in re.finditer(r'^([^#\s]\S*) flip=([01])',open(R+'/tools/games.txt').read(),re.M)}
 def _cab(*a,t=75):
     try: p=subprocess.run(['tools/cab.sh',*a],cwd=R,capture_output=True,text=True,timeout=t); return (p.stdout+p.stderr).strip()
     except subprocess.TimeoutExpired: return 'TIMEOUT'
