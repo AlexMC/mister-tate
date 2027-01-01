@@ -1,0 +1,4 @@
+# setname options   flip=1 turns the other way; lines=224|232|240; sharp, smooth, x, y, behind (ms)
+1943 flip=1
+dkong flip=1
+ddonpach

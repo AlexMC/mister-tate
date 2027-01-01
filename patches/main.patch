@@ -1,0 +1,248 @@
+diff --git a/fpga_io.cpp b/fpga_io.cpp
+index b64cfe5..4425a06 100644
+--- a/fpga_io.cpp
++++ b/fpga_io.cpp
+@@ -8,6 +8,9 @@
+ #include <termios.h>
+ #include <sys/types.h>
+ #include <sys/stat.h>
++#include <pthread.h>
++
++static int fpga_lock(void); // FPGA access lock, below
+ 
+ #include "fpga_io.h"
+ #include "file_io.h"
+@@ -15,6 +18,7 @@
+ #include "osd.h"
+ #include "menu.h"
+ #include "shmem.h"
++#include "tate.h"
+ #include "offload.h"
+ 
+ #include "fpga_base_addr_ac5.h"
+@@ -443,6 +447,11 @@ int fpga_load_rbf(const char *name, const char *cfg, const char *xml)
+ 	else sprintf(path, "%s/%s", !strcasecmp(name, "menu.rbf") ? getStorageDir(0) : getRootDir(), name);
+ 
+ 	int rbf = open(path, O_RDONLY);
++	if (rbf >= 0)
++	{
++		tate_stop();  // its threads use the FPGA
++		fpga_lock(); // reconfiguring: no other thread touches the FPGA until exec
++	}
+ 	if (rbf < 0)
+ 	{
+ 		char error[4096];
+@@ -507,6 +516,34 @@ int fpga_load_rbf(const char *name, const char *cfg, const char *xml)
+ 	return ret;
+ }
+ 
++// From LinkSync: tate.cpp drives the FPGA from its own thread. Every
++// FPGA exchange goes through the GPO/GPI registers and gpo_copy, so one lock
++// serialises them: taken by Enable*() (fpga_spi_en(..., 1)) and released by
++// Disable*() for a whole SPI transaction, and around the standalone GPO
++// read-modify-writes. Ownership-based, so unbalanced Enable/Disable calls in
++// existing code stay harmless.
++static pthread_mutex_t fpga_mtx = PTHREAD_MUTEX_INITIALIZER;
++static volatile pthread_t fpga_owner;
++static volatile int fpga_owned = 0;
++
++static int fpga_lock(void) // 1 if this call acquired the lock
++{
++	if (fpga_owned && pthread_equal(fpga_owner, pthread_self())) return 0;
++	pthread_mutex_lock(&fpga_mtx);
++	fpga_owner = pthread_self();
++	fpga_owned = 1;
++	return 1;
++}
++
++static void fpga_unlock(void)
++{
++	if (fpga_owned && pthread_equal(fpga_owner, pthread_self()))
++	{
++		fpga_owned = 0;
++		pthread_mutex_unlock(&fpga_mtx);
++	}
++}
++
+ static uint32_t gpo_copy = 0;
+ void inline fpga_gpo_write(uint32_t value)
+ {
+@@ -540,11 +577,13 @@ int fpga_io_init()
+ 
+ int fpga_core_id()
+ {
++	int got = fpga_lock();
+ 	uint32_t gpo = (fpga_gpo_read() & 0x7FFFFFFF);
+ 	fpga_gpo_write(gpo);
+ 	uint32_t coretype = fpga_gpi_read();
+ 	gpo |= 0x80000000;
+ 	fpga_gpo_write(gpo);
++	if (got) fpga_unlock();
+ 
+ 	if ((coretype >> 8) != 0x5CA623) return -1;
+ 	return coretype & 0xFF;
+@@ -562,22 +601,29 @@ int fpga_get_io_version()
+ 
+ void fpga_set_led(uint32_t on)
+ {
++	int got = fpga_lock();
+ 	uint32_t gpo = fpga_gpo_read();
+ 	fpga_gpo_write(on ? gpo | 0x20000000 : gpo & ~0x20000000);
++	if (got) fpga_unlock();
+ }
+ 
+ int fpga_get_buttons()
+ {
++	int got = fpga_lock();
+ 	fpga_gpo_write(fpga_gpo_read() | 0x80000000);
+ 	int gpi = fpga_gpi_read();
++	if (got) fpga_unlock();
+ 	if (gpi < 0) gpi = 0; // FPGA is not in user mode. Ignore the data;
+ 	return (gpi >> 29) & 3;
+ }
+ 
+ int fpga_get_io_type()
+ {
++	int got = fpga_lock();
+ 	fpga_gpo_write(fpga_gpo_read() | 0x80000000);
+-	return (fpga_gpi_read() >> 28) & 1;
++	int io = (fpga_gpi_read() >> 28) & 1;
++	if (got) fpga_unlock();
++	return io;
+ }
+ 
+ int fpga_get_hdmi_int()
+@@ -587,6 +633,7 @@ int fpga_get_hdmi_int()
+ 
+ void reboot(int cold)
+ {
++	tate_stop();
+ 	sync();
+ 	fpga_core_reset(1);
+ 
+@@ -648,8 +695,10 @@ void app_restart(const char *path, const char *xml, const char *exe)
+ 
+ void fpga_core_reset(int reset)
+ {
++	int got = fpga_lock();
+ 	uint32_t gpo = fpga_gpo_read() & ~0xC0000000;
+ 	fpga_gpo_write(reset ? gpo | 0x40000000 : gpo | 0x80000000);
++	if (got) fpga_unlock();
+ }
+ 
+ int is_fpga_ready(int quick)
+@@ -667,8 +716,10 @@ int is_fpga_ready(int quick)
+ 
+ void fpga_spi_en(uint32_t mask, uint32_t en)
+ {
++	if (en) fpga_lock();
+ 	uint32_t gpo = fpga_gpo_read() | 0x80000000;
+ 	fpga_gpo_write(en ? gpo | mask : gpo & ~mask);
++	if (!en) fpga_unlock();
+ }
+ 
+ void fpga_wait_to_reset()
+diff --git a/scheduler.cpp b/scheduler.cpp
+index d52bd41..ec99efd 100644
+--- a/scheduler.cpp
++++ b/scheduler.cpp
+@@ -9,6 +9,7 @@
+ #include "osd.h"
+ #include "profiling.h"
+ #include "video.h"
++#include "tate.h"
+ 
+ static cothread_t co_scheduler = nullptr;
+ static cothread_t co_poll = nullptr;
+@@ -35,6 +36,7 @@ static void scheduler_co_poll(void)
+ 			frame_timer();
+ 			input_poll(0);
+ 			video_poll();
++			tate_poll();
+ 		}
+ 
+ 		scheduler_yield();
+diff --git a/user_io.cpp b/user_io.cpp
+index ff84a3f..af6b559 100644
+--- a/user_io.cpp
++++ b/user_io.cpp
+@@ -42,6 +42,7 @@
+ #include "frame_timer.h"
+ #include "scaler.h"
+ #include "support.h"
++#include "tate.h"
+ 
+ static char core_path[1024] = {};
+ static char rbf_path[1024] = {};
+@@ -1847,6 +1848,8 @@ void user_io_init(const char *path, const char *xml)
+ 	{
+ 		mgl_get()->timer = GetTimer(mgl_get()->item[0].delay * 1000);
+ 	}
++
++	if (core_type == CORE_TYPE_8BIT && !is_menu()) tate_init();
+ }
+ 
+ static int joyswap = 0;
+diff --git a/video.cpp b/video.cpp
+index 2366a3b..4bd6547 100644
+--- a/video.cpp
++++ b/video.cpp
+@@ -21,6 +21,7 @@
+ #include "menu.h"
+ #include "osd.h"
+ #include "video.h"
++#include "tate.h"
+ #include "input.h"
+ #include "shmem.h"
+ #include "smbus.h"
+@@ -487,6 +488,7 @@ static bool read_video_filter(int type, VideoFilter *out)
+ 			{ .t = { 0, 0, 256, 0 } }
+ 		};
+ 		scale_phases(out->phases, nn_phases, 2);
++		tate_filter((short (*)[4])out->phases, N_PHASES);
+ 	}
+ 
+ 	MD5Context ctx;
+@@ -1723,6 +1725,8 @@ static void hdmi_invalidate_mode_cache()
+ 	last_vic_mode = 0xff;
+ }
+ 
++static int tate_output = 0; // our 12.587 MHz picture is on: the HDMI chip must repeat pixels, as for the menu
++
+ static void hdmi_config_set_mode(vmode_custom_t *vm)
+ {
+ 	PROFILE_FUNCTION();
+@@ -1730,7 +1734,7 @@ static void hdmi_config_set_mode(vmode_custom_t *vm)
+ 	const uint8_t vic_mode = (uint8_t)vm->param.vic;
+ 	uint8_t pr_flags;
+ 
+-	if (video_is_direct() && is_menu()) pr_flags = 0; // automatic pixel repetition
++	if (video_is_direct() && (is_menu() || tate_output)) pr_flags = 0; // automatic pixel repetition
+ 	else if (vm->param.pr != 0) pr_flags = 0b01001000; // manual pixel repetition with 2x clock
+ 	else pr_flags = 0b01000000; // manual pixel repetition
+ 
+@@ -1761,6 +1765,12 @@ static void hdmi_config_set_mode(vmode_custom_t *vm)
+ 	last_vic_mode = vic_mode;
+ }
+ 
++void video_tate_output(int on)
++{
++	tate_output = on;
++	hdmi_config_set_mode(&v_cur);
++}
++
+ static void edid_parse_cea_ext(uint8_t *cea)
+ {
+ 	if (cea[2] < 4 || cea[2] > 127) return;
+diff --git a/video.h b/video.h
+index 987dfbc..f165294 100644
+--- a/video.h
++++ b/video.h
+@@ -35,6 +35,7 @@ struct VideoInfo
+ extern VideoInfo current_video_info;
+ 
+ bool  video_is_direct();
++void  video_tate_output(int on);
+ 
+ void  video_init();
+ void  video_poll();
