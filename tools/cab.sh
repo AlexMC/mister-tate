@@ -1,6 +1,7 @@
 #!/bin/bash
 # cab.sh run <cmd> | put <local> <remote> | get <remote> <local>  (one shared connection: the cab refuses quick repeated logins)
-H=root@${CAB:-192.168.6.100}; export SSHPASS=1
+# CAB=<address of the MiSTer>, or that address in the file .cab; CAB_PASS if the password is not MiSTer's default
+H=root@${CAB:-$(cat "$(dirname "$0")/../.cab")}; export SSHPASS=${CAB_PASS:-1}
 O="-o ConnectTimeout=8 -o LogLevel=ERROR -o PubkeyAuthentication=no -o PreferredAuthentications=password -o ControlMaster=auto -o ControlPath=/tmp/cab-ssh-%r -o ControlPersist=600"
 case $1 in
  run) shift; exec sshpass -e ssh $O $H "$@";;

@@ -18,7 +18,7 @@ async def cab(*a,t=75): return await asyncio.to_thread(_cab,*a,t=t)
 async def enable(extra):
     ok=sorted(set(BASE)|{s for s,r in res.items() if r['look']=='good'}|set(extra))
     await cab('put','tools/cab-tests/one.sh','/tmp/one.sh')
-    return await cab('run',f"sh /media/fat/tate/install.sh on {' '.join(ok)} >/dev/null; grep -c 'main=tate' /media/fat/MiSTer.ini; cat /tmp/CORENAME")
+    return await cab('run',f"sh /media/fat/tate/tate.sh on {' '.join(ok)} >/dev/null; grep -c 'main=tate' /media/fat/MiSTer.ini; cat /tmp/CORENAME")
 async def save():
     json.dump(res,open(RES,'w'),indent=1)
     head=[l for l in open(R+'/tools/games.txt') if l[0]=='#' or ' on=0' in l]

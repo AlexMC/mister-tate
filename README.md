@@ -1,7 +1,9 @@
 # mister-tate
 
 Vertical (TATE) arcade games, upright, on a horizontal 15 kHz CRT over MiSTer's direct video, with **unmodified cores**.
-Status: prototype. Seen working on one monitor (arcade cabinet, MiSTercade V2, composite sync) with 1943, DoDonPachi and Donkey Kong; five more are set up.
+Status: about 400 games work on the one cabinet it was made on (MiSTercade V2 over direct video, composite sync, a Nanao
+MS9 monitor). 81 were looked at on the tube, the others judged from captured frames and timing. Nothing else was tried: not
+other monitors, not other ways to connect one. It does nothing without `direct_video=1`.
 
 A fork of MiSTer's `Main` (pinned in `MAIN_COMMIT`) that runs only for the games listed in `MiSTer.ini`:
 
@@ -15,17 +17,21 @@ Added delay: one frame plus 4 ms (`behind`) in theory; not measured.
 
 ## Use
 
-- `build.sh` builds `build/MiSTer_tate` (Docker; toolchain image from LinkSync's `main/build.sh`).
-- On the SD card: `tate/MiSTer_tate`, `tate/games.txt`, `tate/install.sh`.
-- `sh /media/fat/tate/install.sh on 1943 dkong ddonpach` adds the games to `MiSTer.ini`; `... off` removes them all.
-  `tate/MiSTer.ini.before` is the file as it was before the first install.
+Candy Cab installs and switches it: SETTINGS, VERTICAL GAMES. By hand:
+
+1. Unpack `mister-tate.tar.gz` from the latest release on the SD card, so that `/media/fat/tate/` exists. Do this from the
+   menu, never while a turned game runs: the cabinet restarted once at that moment.
+2. `sh /media/fat/tate/tate.sh on` adds the games of `games.txt` to `MiSTer.ini`, `off` takes them out again.
+   `tate/MiSTer.ini.before` is the file as it was before the first time.
+
+To build it: `build.sh` (Docker; the toolchain image comes from LinkSync's `main/build.sh`, any arm-linux-gnueabihf GCC 10
+with Main's Makefile does too), then `package.sh` for the archive.
+
 - `tate/games.txt`: one line per game (MRA setname, or `core:` and the start of the core's file name) with options:
   `on=0` leave it alone (for a core that turns its own picture),
   `flip=1` turn the other way, `lines=224|232|240` height, `sharp=1`, `smooth=0`, `x=`, `y=`, `behind=` (ms).
 - Live: the same options written to `/tmp/tate.ctl`. `on=0` shows the original sideways picture.
 - `/tmp/tate.stats`: every 2 s, frames, late and missed frames, work time, distance from the target moment.
-
-Never replace `MiSTer_tate` while a game is using it: the cabinet restarted once at that moment.
 
 ## Things that were not obvious
 
@@ -43,7 +49,7 @@ Never replace `MiSTer_tate` while a game is using it: the cabinet restarted once
 `src/` is the code, `patches/main.patch` the hooks in Main (FPGA lock taken from LinkSync), `tests/turn_test.cpp` checks
 the turning against a plain reference. GPL-3.0, as Main.
 
-## Cores that do not take part
+## Games that stay as they are
 - Seen in the run over all vertical games (2027-01-01, `review/rest-verdicts.json`): Breakout (63.4 Hz), Shot Rider and
   Traverse USA (50 Hz) are outside the range of 250 to 295 lines; Tac-Scan is 720 pixels wide; Complex X sends nothing.
 - Gyruss: the DB9 builds (2026-09-30, 2026-10-24) keep sending their own picture whatever Main asks. Sign: `phase` stuck at
