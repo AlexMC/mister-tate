@@ -40,6 +40,11 @@ with Main's Makefile does too), then `package.sh` for the archive.
   lines), so it is ordered to (register 0x3B = 0x4A; 0x3D then reads 0x40 or more).
 - Following the game by changing the line length does not work: whole frames now and then make the picture shake,
   part of every frame leaves a visible step where the length changes. So every line has the same length.
+- Opening Main's menu switches its framebuffer off, and with it this picture: `video_fb_enable()` and the output part of
+  `video_mode_adjust()` do nothing while a game is turned. The menu starts with "Back to menu", as in MiSTer-MagiK.
+- Main's battery check holds the CPU in the kernel for up to 7 ms per read (`PREEMPT_NONE`), every 2 s on the menu's
+  information page, if anything answers at its address, as a MiSTercade does. It is skipped. And a phase error is only
+  believed after a second of clean frames: reacting to one bad measurement made the picture jump by 40 lines.
 - The threads run on CPU 1, with Main. On CPU 0 USB interrupts hold them up for 5 to 40 ms at times.
 - Showing the framebuffer changes the size the scaler stores (it no longer shrinks the core to its own window).
 - The header of a scaler buffer changes when the *next* frame starts to be written there.

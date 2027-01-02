@@ -1,3 +1,26 @@
+diff --git a/battery.cpp b/battery.cpp
+index 29434fd..9f8921b 100644
+--- a/battery.cpp
++++ b/battery.cpp
+@@ -36,6 +36,7 @@
+ #include <linux/types.h>
+ #include "smbus.h"
+ #include "battery.h"
++#include "tate.h"
+ 
+ #define MAX_COUNT       20                     // Maximum number of trials
+ #define SLEEP_TIME      500                    // time between two i2cget in microsec
+@@ -61,6 +62,10 @@ static int getReg(int reg, int min, int max)
+ 
+ int getBattery(int quick, struct battery_data_t *data)
+ {
++	// Each read keeps the CPU in the kernel for up to 7 ms, and a MiSTercade has something at the battery's address:
++	// tate.cpp's threads would miss frames.
++	if (tate_running()) return 0;
++
+ 	// don't try to check if no battery device is present
+ 	if (i2c_handle == -2) return 0;
+ 
 diff --git a/fpga_io.cpp b/fpga_io.cpp
 index b64cfe5..4425a06 100644
 --- a/fpga_io.cpp
@@ -142,6 +165,89 @@ index b64cfe5..4425a06 100644
  }
  
  void fpga_wait_to_reset()
+diff --git a/menu.cpp b/menu.cpp
+index 8bea717..7a3219a 100644
+--- a/menu.cpp
++++ b/menu.cpp
+@@ -1177,6 +1177,7 @@ void HandleUI(void)
+ 	static int flash_state = 0;
+ 	static uint32_t dip_submenu;
+ 	static uint32_t manual_submenu;
++	static bool tate_back = false;   // the game's menu starts with the way back, as Candy Cab's Main has it
+ 	static int need_reset = 0;
+ 	static int flat = 0;
+ 	static int menusub_parent = 0;
+@@ -1650,6 +1651,7 @@ void HandleUI(void)
+ 			else if (saved_menustate)
+ 			{
+ 				menustate = saved_menustate;
++				if (menustate == MENU_GENERIC_MAIN1 && is_arcade()) menusub = 1;
+ 			}
+ 			else if (is_st()) menustate = MENU_ST_MAIN1;
+ 			else if (is_archie()) menustate = MENU_ARCHIE_MAIN1;
+@@ -1677,6 +1679,7 @@ void HandleUI(void)
+ 					{
+ 						parentstate = MENU_NONE1;
+ 						menustate = MENU_GENERIC_MAIN1;
++						if (is_arcade()) menusub = 1;
+ 					}
+ 				}
+ 			}
+@@ -1939,6 +1942,7 @@ void HandleUI(void)
+ 	case MENU_GENERIC_MAIN2: {
+ 		hdmask = spi_uio_cmd16(UIO_GET_OSDMASK, 0);
+ 		user_io_read_confstr();
++		tate_back = !page && is_arcade();
+ 		uint32_t s_entry = 0;
+ 		int entry = 0;
+ 		while(1)
+@@ -1957,6 +1961,13 @@ void HandleUI(void)
+ 
+ 			int last_space = 0;
+ 
++			if (tate_back)
++			{
++				MenuWrite(entry++, " Back to menu", menusub == selentry, 0);
++				selentry++;
++				menumask = (menumask << 1) | 1;
++			}
++
+ 			// add options as requested by core
+ 			int i = 2;
+ 			do
+@@ -2239,7 +2250,11 @@ void HandleUI(void)
+ 				}
+ 			} while (p);
+ 
+-			if (!entry) break;
++			if (entry == (tate_back ? 1 : 0))
++			{
++				entry = 0;
++				break;
++			}
+ 
+ 			for (; entry < OsdGetSize() - 1; entry++) MenuWrite(entry, "", 0, 0);
+ 
+@@ -2340,6 +2355,10 @@ void HandleUI(void)
+ 		{
+ 			menustate = MENU_NONE1;
+ 		}
++		else if (tate_back && menusub == 0 && select)
++		{
++			fpga_load_rbf("menu.rbf");
++		}
+ 		else if(back || (left && page) || (menusub == menusub_last && select))
+ 		{
+ 			if(!page) menustate = MENU_NONE1;
+@@ -2376,7 +2395,7 @@ void HandleUI(void)
+ 			{
+ 				static char ext[256];
+ 				int h = 0, d = 0, inpage = !page;
+-				uint32_t entry = 0;
++				uint32_t entry = tate_back ? 1 : 0;
+ 				int i = 2;
+ 
+ 				p = 0;
 diff --git a/scheduler.cpp b/scheduler.cpp
 index d52bd41..ec99efd 100644
 --- a/scheduler.cpp
@@ -184,7 +290,7 @@ index ff84a3f..bc476d5 100644
  
  static int joyswap = 0;
 diff --git a/video.cpp b/video.cpp
-index 2366a3b..8d0b0f5 100644
+index 2366a3b..02a9031 100644
 --- a/video.cpp
 +++ b/video.cpp
 @@ -21,6 +21,7 @@
@@ -252,6 +358,28 @@ index 2366a3b..8d0b0f5 100644
  static void edid_parse_cea_ext(uint8_t *cea)
  {
  	if (cea[2] < 4 || cea[2] > 127) return;
+@@ -3420,6 +3448,12 @@ void video_mode_adjust(bool force)
+ 	const bool vid_changed = get_video_info(rep_force, &video_info);
+ 	current_video_info = video_info;
+ 
++	if (tate_output)   // the menu's information page asks every 2 s: the output is ours, setting it up again makes it blink
++	{
++		rep_force = false;
++		return;
++	}
++
+ 	const bool rtg = is_minimig() && cfg.direct_video &&
+ 	                 ((video_info.fb_fmt & 0x80) ? minimig_rtg_hdmi : video_info.fb_en);
+ 	const bool output_changed = rtg != minimig_rtg_hdmi;
+@@ -3582,6 +3616,8 @@ void video_fb_enable(int enable, int n)
+ {
+ 	PROFILE_FUNCTION();
+ 
++	if (tate_output) return;   // the framebuffer shows the game: opening the menu must not switch to the core's own picture
++
+ 	if (fb_base)
+ 	{
+ 		int res = spi_uio_cmd_cont(UIO_SET_FBUF);
 diff --git a/video.h b/video.h
 index 987dfbc..26105b2 100644
 --- a/video.h

@@ -170,7 +170,7 @@ static double wrap(double v, double period) { return remainder(v, period); }
 static void *turn_thread(void *)
 {
 	realtime(6);
-	int last[3], cur = -1, page = 0, steady = 0, geometry = -1, rest = 0, fixes = 0;
+	int last[3], cur = -1, page = 0, steady = 0, geometry = -1, rest = 0, fixes = 0, locked = 0;
 	double recent[5] = {}; unsigned seen = 0;    // phase errors: act on their median, not on one late wake-up
 	double at[90]; int plans = 0;
 	double tc = 0, first = 0, period = 0; unsigned n = 0; Head hd = {};
@@ -191,7 +191,8 @@ static void *turn_thread(void *)
 		if (b < 0) { cur = -1; steady = 0; tc = 0; period = 0; continue; }
 		double t = now_us();
 		// Woken late, with the frame already there: when it ended is not known, so keep to the beat.
-		if (wake && !polls && t0 > wake + 300 && t < wake + period * .8) t = wake + 500;
+		// Nor is this a moment to judge the phase by.
+		if (wake && !polls) { seen = 0; rest = 0; if (t0 > wake + 300 && t < wake + period * .8) t = wake + 500; }
 		const double gap = t - tc; int done = cur; cur = b;
 		if (tc && period && gap > period * 1.5) { pthread_mutex_lock(&st_mtx); st.missed++; pthread_mutex_unlock(&st_mtx); }
 		tc = t;
@@ -227,7 +228,7 @@ static void *turn_thread(void *)
 			if (!plan.lines || !turner->setup(h.w, h.h, opt.lines, opt.flip, opt.sharp)) { printf("tate: not supported, left as it is\n"); steady = 0; period = 0; continue; }
 			memset(s.fb, 0, FB_GAP + tate::FB_STRIDE * tate::FB_ROWS);
 			s.lines = plan.lines; s.fpix = plan.fpix; s.shift = 0; plans++;
-			geometry = -1; seen = 0; rest = 0;
+			geometry = -1; seen = 0; rest = 0; locked = 0;
 		}
 		steady = 91;
 		// A long baseline finds the frame time to about 1 ppm; it starts once `tc` has settled on the beat.
@@ -257,11 +258,14 @@ static void *turn_thread(void *)
 			recent[seen++ % 5] = wrap(s.vs_time - tc - opt.behind, period);
 			double o[5]; memcpy(o, recent, sizeof(o));
 			for (int i = 1; i < 5; i++) for (int k = i; k > 0 && o[k] < o[k - 1]; k--) { double x = o[k]; o[k] = o[k - 1]; o[k - 1] = x; }
-			if (++rest > 10)
+			// Found once, the phase only drifts: a big error is a bad measurement until a whole second agrees, and then
+			// a line per frame does. Forty lines at once make the picture jump.
+			if (++rest > (locked ? 60 : 10))
 			{
 				const double line = period / s.lines; phase = o[2];
-				if (fabs(phase) > 1500) { s.step = 40; s.shift = (int)((phase > 0 ? period - phase : -phase) / line + .5); fixes++; }
+				if (fabs(phase) > 1500 && !locked) { s.step = 40; s.shift = (int)((phase > 0 ? period - phase : -phase) / line + .5); fixes++; }
 				else if (fabs(phase) > 800) { s.step = 1; s.shift = (int)floor(-phase / line + .5); fixes++; }
+				else locked = 1;
 			}
 		}
 		pthread_mutex_lock(&st_mtx);
@@ -363,6 +367,8 @@ void tate_poll(void)
 		fclose(f);
 	}
 }
+
+int tate_running(void) { return s.running; }
 
 void tate_stop(void)
 {
